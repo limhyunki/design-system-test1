@@ -8,7 +8,7 @@ function showToast(msg) {
 
 /* ---------- Color swatches ---------- */
 const grid = document.getElementById("colorGrid");
-(window.BRAND_COLORS || []).forEach(({ name, hex }) => {
+(grid ? window.BRAND_COLORS || [] : []).forEach(({ name, hex }) => {
   const b = document.createElement("button");
   b.className = "swatch";
   b.innerHTML = `<div class="chip" style="background:${hex}"></div>
@@ -17,11 +17,12 @@ const grid = document.getElementById("colorGrid");
   grid.appendChild(b);
 });
 
-/* ---------- Spacing demo ---------- */
-const sp = document.getElementById("spacingDemo");
-[4, 8, 16, 24, 32, 48, 64].forEach((n) =>
-  sp.insertAdjacentHTML("beforeend",
-    `<div class="sp-row"><span style="width:48px">${n}px</span><div class="sp-bar" style="width:${n * 4}px"></div></div>`));
+document.addEventListener("click", (e) => {
+  const c = e.target.closest("[data-copy]"); if (!c) return;
+  const v = c.dataset.copy;
+  try { navigator.clipboard && navigator.clipboard.writeText(v); } catch (err) {}
+  showToast(`${v} 복사됨`);
+});
 
 /* ---------- Component spec tables (화면에 실제 적용된 값을 읽어서 표시) ---------- */
 function specTable(el, head, rows) {
@@ -62,13 +63,12 @@ function route() {
   if (!pages.some((p) => p.dataset.page === key)) { key = "overview"; plat = null; section = null; }
   const shown = pages.find((p) => p.dataset.page === key);
   pages.forEach((p) => (p.hidden = p !== shown));
-  // 컴포넌트는 한 번에 하나씩: #/components/pc/button → Button만 표시 (경로가 없으면 첫 번째)
-  if (plat) {
+  // 컴포넌트 · Foundations는 한 번에 하나씩: #/components/pc/gnb, #/foundations/color (경로가 없으면 첫 번째)
+  const pre = plat ? `components-${plat}-` : (top === "foundations" || top === "brand") ? `${top}-` : null;
+  if (pre) {
     const secs = [...shown.querySelectorAll(".section")];
-    if (!section || !secs.some((s) => s.id === `components-${plat}-${section}`)) section = secs[0].id.replace(`components-${plat}-`, "");
-    secs.forEach((s) => (s.hidden = s.id !== `components-${plat}-${section}`));
-    const h = shown.querySelector(".page-head h1");
-    if (h && !h.dataset.base) h.dataset.base = h.innerHTML;
+    if (!section || !secs.some((s) => s.id === pre + section)) section = secs[0].id.replace(pre, "");
+    secs.forEach((s) => (s.hidden = s.id !== pre + section));
   }
 
   // 사이드바 상태
@@ -96,7 +96,7 @@ function route() {
   renderFooter(shown);
   const id = plat ? `components-${plat}-${section}` : `${top}-${section}`;
   const target = section && document.getElementById(id);
-  if (plat) window.scrollTo(0, 0); else if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
+  if (pre) window.scrollTo(0, 0); else if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
 }
 
 /* ---------- GNB: 목업 복제 · 화면 맞춤 축소 · 치수 표시 ---------- */
@@ -245,8 +245,9 @@ let saved = {};
 try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
 document.querySelectorAll("[data-slot]").forEach((slot) => {
   const img = slot.querySelector("img");
-  if (saved[slot.dataset.slot]) img.src = saved[slot.dataset.slot];
+  if (saved[slot.dataset.slot]) { dropSources(img); img.src = saved[slot.dataset.slot]; }
 });
+function dropSources(img) { const p = img.parentElement; if (p && p.tagName === "PICTURE") p.querySelectorAll("source").forEach((s) => s.remove()); }
 
 const picker = document.createElement("input");
 picker.type = "file"; picker.accept = "image/*";
@@ -261,7 +262,7 @@ picker.onchange = () => {
   if (!f || !targetSlot) return;
   const r = new FileReader();
   r.onload = () => {
-    targetSlot.querySelector("img").src = r.result;
+    { const im = targetSlot.querySelector("img"); dropSources(im); im.src = r.result; }
     saved[targetSlot.dataset.slot] = r.result;
     try { localStorage.setItem(KEY, JSON.stringify(saved)); showToast("교체 완료 (이 브라우저에 저장됨)"); }
     catch (e) { showToast("교체됨 (용량이 커서 저장은 안 됨)"); }

@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Design System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -23,7 +26,8 @@
         <div class="side-sub">
           <a href="#/brand/keyword">Keyword</a>
           <a href="#/brand/logo">Logo</a>
-          <a href="#/brand/color">Color</a>
+          <a href="#/brand/color">Brand Color</a>
+          <a href="#/brand/tone">Tone &amp; Voice</a>
         </div>
       </div>
 
@@ -31,8 +35,8 @@
         <button class="side-link" data-toggle="foundations">Foundations
           <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6l4 4 4-4"/></svg></button>
         <div class="side-sub">
+          <a href="#/foundations/color">Color</a>
           <a href="#/foundations/typography">Typography</a>
-          <a href="#/foundations/spacing">Spacing</a>
         </div>
       </div>
 
@@ -69,7 +73,11 @@
 
     <!-- OVERVIEW (HOME) -->
     <main class="content" data-page="overview">
-      <div class="home-hero" data-slot="home-hero"><img src="assets/hero.jpg" alt=""></div>
+      <div class="home-hero" data-slot="home-hero"><picture>
+        <source media="(max-width: 600px)" srcset="assets/hero-mo.jpg">
+        <source media="(max-width: 900px)" srcset="assets/hero-tab.jpg">
+        <img src="assets/hero-pc.jpg" alt="PC와 모바일 화면을 보며 서비스를 안내하는 T 다이렉트샵 일러스트" width="1672" height="941">
+      </picture></div>
       <h1 class="home-title" id="homeTitle">맞춤형 서비스로 완성하는<br>내 통신 생활의 모든 것</h1>
       <p class="home-desc" id="homeDesc">디자인 시스템 소개 문구를 입력하세요.<br>목적과 원칙, 기대 효과를 두 줄로 요약해 주세요.</p>
 
@@ -92,9 +100,9 @@
       <section class="home-section">
         <h2>Design Principles</h2>
         <div class="pr-grid">
-          <div><div class="pr-img" data-slot="pr-1"><img src="assets/ph-square.svg" alt=""></div><p class="pr-label">원칙 라벨 01</p><p class="pr-text">원칙 설명을 입력하세요.<br>두 줄까지 어울려요.</p></div>
-          <div><div class="pr-img" data-slot="pr-2"><img src="assets/ph-square.svg" alt=""></div><p class="pr-label">원칙 라벨 02</p><p class="pr-text">원칙 설명을 입력하세요.<br>두 줄까지 어울려요.</p></div>
-          <div><div class="pr-img" data-slot="pr-3"><img src="assets/ph-square.svg" alt=""></div><p class="pr-label">원칙 라벨 03</p><p class="pr-text">원칙 설명을 입력하세요.<br>두 줄까지 어울려요.</p></div>
+          <div><div class="pr-img" data-slot="pr-1"><img src="assets/pr-1.svg" alt=""></div><p class="pr-label">Clarity</p><p class="pr-title">한눈에 이해되는 화면</p><p class="pr-text">핵심 정보를 먼저 보여주고<br>불필요한 요소는 덜어내요.</p></div>
+          <div><div class="pr-img" data-slot="pr-2"><img src="assets/pr-2.svg" alt=""></div><p class="pr-label">Consistency</p><p class="pr-title">어디서나 같은 경험</p><p class="pr-text">같은 패턴과 토큰으로<br>예측 가능한 흐름을 만들어요.</p></div>
+          <div><div class="pr-img" data-slot="pr-3"><img src="assets/pr-3.svg" alt=""></div><p class="pr-label">Accessibility</p><p class="pr-title">누구나 쉽게 쓰는 서비스</p><p class="pr-text">충분한 대비와 터치 영역으로<br>모든 환경과 사용자를 배려해요.</p></div>
         </div>
       </section>
 
@@ -109,49 +117,140 @@
       <div class="page-head"><h1>Brand</h1><p>브랜드 정체성을 시각적으로 전달하고, 모든 접점에서 일관된 메시지를 유지하기 위한 기준입니다.</p></div>
 
       <section class="section" id="brand-keyword">
-        <h2>Keyword</h2><p class="desc">브랜드가 지향하는 핵심 가치입니다.</p>
-        <div class="section-body keyword-grid">
-          <article class="keyword-card"><div class="img" data-slot="keyword-1"><img src="assets/keyword-1.svg" alt=""></div><div class="txt"><h3>Keyword 01</h3><p>키워드 설명을 입력하세요.</p></div></article>
-          <article class="keyword-card"><div class="img" data-slot="keyword-2"><img src="assets/keyword-2.svg" alt=""></div><div class="txt"><h3>Keyword 02</h3><p>키워드 설명을 입력하세요.</p></div></article>
-          <article class="keyword-card"><div class="img" data-slot="keyword-3"><img src="assets/keyword-3.svg" alt=""></div><div class="txt"><h3>Keyword 03</h3><p>키워드 설명을 입력하세요.</p></div></article>
+        <h2>Design Concept Keywords</h2><p class="desc">T 브랜드 디자인 시스템의 컨셉 키워드입니다.</p>
+        <div class="kw-stage">
+          <div class="kw-circle"><b>Tech</b><strong>기술과 미래</strong><span>간결한, 명확한, 선명한</span></div>
+          <div class="kw-circle"><b>Bold</b><strong>리더십, 선도</strong><span>주도하는, 도전적인, 적극적인</span></div>
+          <div class="kw-circle"><b>Contemporary</b><strong>동시대적 감각</strong><span>동시대적인, 생기 있는, 젊은</span></div>
         </div>
       </section>
 
       <section class="section" id="brand-logo">
-        <h2>Logo</h2><p class="desc">로고 사용 기준입니다.</p>
+        <h2>Logo</h2><p class="desc">브랜드를 대표하는 로고와 사용 기준입니다. 로고는 지정된 색상 조합과 여백 기준에 맞춰 사용합니다.</p>
+
+        <h3 class="sub-h">Primary Logo</h3>
+        <p class="sub-desc">기본 시그니처(심볼 + 워드마크)와 심볼 단독 형태입니다.</p>
         <div class="section-body">
           <div class="logo-grid">
-            <figure><div class="logo-box" data-slot="logo-primary"><img src="assets/logo-primary.svg" alt=""></div><figcaption class="logo-caption">Primary Logo</figcaption></figure>
-            <figure><div class="logo-box dark" data-slot="logo-symbol"><img src="assets/logo-symbol.svg" alt=""></div><figcaption class="logo-caption">Symbol (Dark)</figcaption></figure>
+            <figure><div class="logo-box" data-slot="logo-primary"><img src="assets/logo-primary.svg" alt="Primary Logo"></div><figcaption class="logo-caption">Primary Logo</figcaption></figure>
+            <figure><div class="logo-box" data-slot="logo-symbol"><img class="sym" src="assets/logo-symbol.svg" alt="Symbol"></div><figcaption class="logo-caption">Symbol</figcaption></figure>
           </div>
-          <div class="rule-grid">
-            <div><h4>최소 여백</h4><p>로고 주변에는 심볼 높이의 1/2 이상 여백을 확보합니다.</p></div>
-            <div><h4>사용 금지</h4><p>비율 변경, 임의 색상 변경, 효과 추가는 허용하지 않습니다.</p></div>
-          </div>
+        </div>
+
+        <h3 class="sub-h">Color Variants</h3>
+        <p class="sub-desc">배경 색상에 따라 아래 조합으로 사용합니다.</p>
+        <div class="lv-grid">
+          <figure><div class="lv" style="background:#fff;box-shadow:inset 0 0 0 1px var(--line)"><img src="assets/logo-blue.svg" alt=""></div><figcaption>White BG · Brand</figcaption></figure>
+          <figure><div class="lv" style="background:#4130df"><img src="assets/logo-white.svg" alt=""></div><figcaption>Brand BG · White</figcaption></figure>
+          <figure><div class="lv" style="background:linear-gradient(135deg,#4130df,#ff404e)"><img src="assets/logo-white.svg" alt=""></div><figcaption>Gradient BG · White</figcaption></figure>
+          <figure><div class="lv" style="background:#ff404e"><img src="assets/logo-blue.svg" alt=""></div><figcaption>Red BG · Brand</figcaption></figure>
+          <figure><div class="lv" style="background:#000"><img src="assets/logo-blue.svg" alt=""></div><figcaption>Black BG · Brand</figcaption></figure>
+          <figure><div class="lv" style="background:#fff;box-shadow:inset 0 0 0 1px var(--line)"><img src="assets/logo-black.svg" alt=""></div><figcaption>White BG · Black</figcaption></figure>
+        </div>
+
+        <h3 class="sub-h">Brand Usage · 중앙 정렬</h3>
+        <p class="sub-desc">T 마스터 브랜드를 중앙 정렬 배치하여 사용할 때는 아래 가이드를 권장합니다.</p>
+        <div class="cs-grid">
+          <figure><svg class="cs-svg" viewBox="0 0 437 437" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="중앙 정렬 여백 가이드">
+<rect x="1" y="1" width="435" height="435" fill="#fff" stroke="#ff404e" stroke-width="1"/>
+<circle cx="218.5" cy="218.5" r="217.5" fill="none" stroke="#ff404e" stroke-dasharray="4 3"/>
+<path d="M1 1L436 436M436 1L1 436" stroke="#ff404e"/>
+<path d="M218.5 1V436M1 218.5H436" stroke="#8a8a8a" stroke-dasharray="4 3"/>
+<rect x="113" y="111" width="213" height="227" fill="none" stroke="#ff404e"/>
+<g opacity=".45"><g transform="translate(113 111) scale(12.05)">
+<g>
+<path d="M17.68 0H0V4.44H17.68V0Z" fill="#000"/>
+<path d="M6.3 5.83V18.74H11.38V8.37L6.3 5.83Z" fill="#000"/>
+</g>
+</g></g>
+<g fill="#ff404e" font-family="inherit" font-size="15" font-weight="700" text-anchor="middle"><text x="218.5" y="70">1X</text><text x="56" y="223">1X</text><text x="381" y="223">1X</text><text x="218.5" y="388">0.9X</text></g></svg><figcaption><b>여백 기준</b> 상·좌·우 1X, 하 0.9X</figcaption></figure>
+          <figure><div class="cs-tile" style="background:#fff;box-shadow:inset 0 0 0 1px var(--line)"><img src="assets/symbol-blue.svg" alt=""></div><figcaption><b>Positive</b> 사방 여백을 동비율로 조절하여 활용 가능</figcaption></figure>
+          <figure><div class="cs-tile" style="background:#4130df"><img src="assets/symbol-white.svg" alt=""></div><figcaption><b>Negative</b> 사방 여백을 동비율로 조절하여 활용 가능</figcaption></figure>
         </div>
       </section>
 
       <section class="section" id="brand-color">
-        <h2>Color</h2><p class="desc">카드를 클릭하면 HEX 값이 복사됩니다.</p>
-        <div class="section-body color-grid" id="colorGrid"></div>
+        <h2>Brand Color</h2>
+        <h3 class="sub-h" style="margin-top:20px">Main Color</h3>
+        <p class="sub-desc mc-desc">T 브랜드 컬러는 브랜드 마크와 함께 직관적으로 브랜드를 인식 및 상징하는 역할을 합니다. 일관된 브랜드 이미지 구축을 위해 반드시 가이드에 수록된 컬러를 사용하여야 하며, 인쇄물 제작 시 가급적 별색 인쇄를 권장합니다.</p>
+        <p class="sub-desc">카드를 클릭하면 HEX 값이 복사됩니다. 전체 컬러 체계는 <a href="#/foundations/color">Foundations &gt; Color</a>를 참고하세요.</p>
+        <div class="mc-grid">
+          <button type="button" class="mc mc-blue" data-copy="#4130DF"><b>T Blue</b><span>RGB : 65, 48, 223</span><span>HEX : #4130DF</span></button>
+          <button type="button" class="mc mc-black" data-copy="#000000"><b>Black</b><span>RGB : 0, 0, 0</span><span>CMYK : 0, 0, 0, 100</span><span>HEX : #000000</span></button>
+          <button type="button" class="mc mc-white" data-copy="#FFFFFF"><b>White</b><span>RGB : 255, 255, 255</span><span>CMYK : 0, 0, 0, 0</span><span>HEX : #FFFFFF</span></button>
+        </div>
+      </section>
+
+      <section class="section" id="brand-tone">
+        <h2>Tone &amp; Voice</h2><p class="desc">브랜드가 고객에게 말하는 방식에 대한 기준입니다.</p>
+        <div class="section-body">
+          <div class="rule-grid">
+            <div><h4>Tone 01</h4><p>톤 원칙과 설명을 입력하세요.</p></div>
+            <div><h4>Tone 02</h4><p>톤 원칙과 설명을 입력하세요.</p></div>
+            <div><h4>Tone 03</h4><p>톤 원칙과 설명을 입력하세요.</p></div>
+            <div><h4>이렇게 말해요 / 이렇게는 말하지 않아요</h4><p>권장 문구와 금지 문구 예시를 입력하세요.</p></div>
+          </div>
+        </div>
       </section>
       <div class="footer"><span>© Your Company</span><a href="#/overview">Overview</a></div>
     </main>
 
     <!-- FOUNDATIONS -->
     <main class="content" data-page="foundations" hidden>
-      <div class="page-head"><h1>Foundations</h1><p>타이포그래피, 스페이싱 등 디자인의 기본 토큰입니다.</p></div>
+      <div class="page-head"><h1>Foundations</h1><p>디자인의 기본이 되는 토큰입니다.</p></div>
+      <section class="section" id="foundations-color">
+        <h2>Color</h2>
+        <p class="desc">Color는 인터페이스의 시각적 계층과 상태를 전달하는 핵심 요소입니다. 텍스트, 배경, 경계, 상태 표현에 일관된 기준으로 사용됩니다.</p>
+        <ul class="bullets">
+          <li>Primitive Color는 색상의 기준값이며, Semantic Color의 기반이 됩니다.</li>
+          <li>실제 UI 표현에는 역할이 정의된 Semantic Color를 우선 사용합니다.</li>
+        </ul>
+        <div data-tabs>
+          <div class="tabs" role="tablist">
+            <button class="on" data-tab="primitive" type="button">Primitive</button>
+            <button data-tab="semantic" type="button">Semantic</button>
+            <button data-tab="component" type="button">Component</button>
+          </div>
+          <div data-panel="primitive">
+            <p class="lead"><b>Primitive Colors</b>는 색상의 기준 값으로, 시스템 전반에서 공통으로 사용되는 기본 컬러 세트입니다. 의미를 가지지 않으며, 색상 정의를 위한 기준으로만 사용됩니다. 실제 UI에는 Semantic Color를 우선 적용하며, 토큰 정의 및 예외적인 용도에만 사용합니다.</p>
+            <div id="cwPrimitive"></div>
+          </div>
+          <div data-panel="semantic" hidden>
+            <p class="lead"><b>Semantic Colors</b>는 색상에 역할과 의미를 부여한 컬러 시스템입니다. UI 요소의 상태와 계층을 명확하게 표현하기 위해 사용되며, 실제 화면 설계 및 구현 시에는 Primitive보다 우선합니다.</p>
+            <div id="cwSemantic"></div>
+          </div>
+          <div data-panel="component" hidden>
+            <p class="lead"><b>Component Colors</b>는 실제 UI 컴포넌트에 적용되는 색상 조합입니다. Semantic Colors를 기반으로 구성되며, 컴포넌트 상태에 맞게 적용되어 일관된 UI 표현을 유지합니다.</p>
+            <div id="cwComponent"></div>
+          </div>
+        </div>
+        <p class="fit-note">※ 색상 카드를 누르면 HEX 값이 복사돼요.</p>
+      </section>
+
       <section class="section" id="foundations-typography">
         <h2>Typography</h2>
-        <div class="section-body rule-grid" style="grid-template-columns:1fr;margin-top:var(--section-title-gap)">
-          <div><p style="font-size:40px;font-weight:700">Heading 40 / Bold</p></div>
-          <div><p style="font-size:24px;font-weight:600;color:var(--text)">Title 24 / Semibold</p></div>
-          <div><p style="font-size:16px;color:var(--text)">Body 16 / Regular — 본문 텍스트 예시입니다.</p></div>
+        <p class="desc">Typography는 브랜드 경험과 UI 위계를 텍스트를 통해 전달하는 기본 요소입니다. 이 문서에서는 Typography Token의 구조와 플랫폼별 사용 기준을 정의합니다.</p>
+        <ul class="bullets">
+          <li>PC와 Mobile은 디바이스 특성에 따라 Size와 Line Height를 다르게 사용합니다.</li>
+          <li>Letter Spacing은 한국어 UI 기준 0을 기본으로 하며, 예외 케이스에 한해 제한적으로 조정할 수 있습니다.</li>
+        </ul>
+
+        <h3 class="sub-h">Noto Sans CJK KR</h3>
+        <p class="sub-desc">Noto Sans CJK KR를 기본 서체로 사용합니다. 플랫폼별 가독성과 정보 밀도를 고려하여 Size와 Line Height를 정의합니다.</p>
+        <ul class="bullets"><li>기본 Weight는 Regular, Medium, Bold를 사용합니다.</li></ul>
+        <div class="ty-weights ty-font">
+          <span class="off" style="font-weight:900">Black</span><span style="font-weight:700">Bold</span><span style="font-weight:500">Medium</span><span style="font-weight:400">Regular</span><span class="off" style="font-weight:350">DemiLight</span><span class="off" style="font-weight:300">Light</span><span class="off" style="font-weight:100">Thin</span>
         </div>
-      </section>
-      <section class="section" id="foundations-spacing">
-        <h2>Spacing</h2>
-        <div class="section-body" id="spacingDemo"></div>
+
+        <div class="ty-ctl">
+          <div data-tabs class="ty-tabs">
+            <div class="tabs" role="tablist"><button class="on" data-tab="pc" type="button">PC</button><button data-tab="mo" type="button">MO</button></div>
+            <div class="seg" data-weights><span>Preview Weight</span><button data-w="400" class="on" type="button">Regular</button><button data-w="500" type="button">Medium</button><button data-w="700" type="button">Bold</button></div>
+            <div data-panel="pc"><div id="tyPC"></div></div>
+            <div data-panel="mo" hidden><div id="tyMO"></div></div>
+          </div>
+        </div>
+        <p class="fit-note">※ 모든 스타일은 Regular / Medium / Bold를 사용해요. Preview Weight로 미리보기 굵기를 바꿔볼 수 있어요.</p>
       </section>
     </main>
 
@@ -373,6 +472,8 @@
 
 <div class="toast" id="toast"></div>
 <script src="config.js"></script>
+<script src="colors.js"></script>
+<script src="typography.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
