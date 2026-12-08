@@ -474,10 +474,10 @@ body { word-break: keep-all; overflow-wrap: break-word; }
 /* ================= Brand > Keyword ================= */
 .kw-stage { margin-top: 28px; background: #00032a; border-radius: 20px; padding: clamp(28px, 6vw, 72px) clamp(16px, 4vw, 56px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 3vw, 40px); }
 .kw-circle { aspect-ratio: 1; border-radius: 50%; background: #3330c9; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 8%; min-width: 0; }
-.kw-circle b { font-size: clamp(16px, 2.4vw, 34px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; white-space: nowrap; }
-.kw-circle strong { margin-top: clamp(8px, 1.4vw, 18px); font-size: clamp(13px, 1.5vw, 18px); font-weight: 700; }
-.kw-circle span { margin-top: clamp(6px, 1vw, 12px); font-size: clamp(11px, 1.2vw, 14px); opacity: .9; line-height: 1.5; word-break: keep-all; }
-@media (max-width: 700px) { .kw-stage { grid-template-columns: 1fr; max-width: 100%; justify-items: center; } .kw-circle { width: min(100%, 300px); } .kw-circle b { font-size: 30px; } .kw-circle strong { font-size: 16px; } .kw-circle span { font-size: 13px; } }
+.kw-circle b { font-size: clamp(14px, 1.9vw, 26px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; white-space: nowrap; }
+.kw-circle strong { margin-top: clamp(12px, 1.8vw, 22px); font-size: clamp(12px, 1.2vw, 15px); font-weight: 700; }
+.kw-circle span { margin-top: clamp(8px, 1.1vw, 14px); font-size: clamp(10.5px, 1vw, 12.5px); opacity: .85; line-height: 1.5; word-break: keep-all; }
+@media (max-width: 700px) { .kw-stage { grid-template-columns: 1fr; max-width: 100%; justify-items: center; } .kw-circle { width: min(100%, 300px); } .kw-circle b { font-size: 24px; } .kw-circle strong { font-size: 14px; } .kw-circle span { font-size: 12px; } }
 
 
 /* ================= Brand > Brand Color (Main Color) ================= */
