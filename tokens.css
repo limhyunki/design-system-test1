@@ -19,7 +19,7 @@
   /* home */
   --hero-ratio: auto;           /* auto = 이미지 원본 비율 그대로(잘림 없음). 고정하려면 2 / 1 처럼 입력 (이 경우 잘릴 수 있어요) */
   --hero-pos: center;           /* 비율을 고정해서 잘릴 때 남길 위치 (center / top / bottom / center 40%) */
-  --hero-max-w: 800px;          /* 메인 이미지 최대 가로 폭. 줄이면 세로도 같이 줄어요 (잘림 없음). 본문 폭 전체는 none */
+  --hero-max-w: 700px;          /* 메인 이미지 최대 가로 폭. 줄이면 세로도 같이 줄어요 (잘림 없음). 본문 폭 전체는 none */
   --hero-radius: 24px;
   --hero-to-title: 80px;
   --title-to-desc: 28px;
@@ -81,4 +81,18 @@
   --btn-radius: 12px; --btn-fs: 16px; --btn-px: 20px;
   --input-h: 52px; --input-radius: 12px; --input-fs: 16px;
   --stage-w: 360px; --stage-radius: 32px;
+}
+
+/* ===== GNB (PC) ===== */
+:root {
+  --gnb-brand: #3617ce;        /* brand/800 */
+  --gnb-w: 1180px;             /* 콘텐츠 너비 */
+  --gnb-h-top: 60px;           /* 브랜드 · 관련 서비스 */
+  --gnb-h-main: 74px;          /* 주요 메뉴 · 공통 기능 */
+  --gnb-h-sub: 52px;           /* 세부 메뉴 · 바로가기 */
+  --gnb-gap-main: 40px;
+  --gnb-gap-sub: 27px;
+  --gnb-line: #efefef;
+  --gnb-line-sub: #e7e7e7;
+  --gnb-chip: #f2f2f2;
 }

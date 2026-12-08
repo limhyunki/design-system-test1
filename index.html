@@ -42,8 +42,8 @@
           <div class="sub-group" data-sub="pc">
             <button class="sub-toggle" data-subtoggle="pc">PC <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6l4 4 4-4"/></svg></button>
             <div class="sub-links">
-              <a href="#/components/pc/button">Button</a>
-              <a href="#/components/pc/input">Input</a>
+              <a href="#/components/pc/gnb">GNB</a>
+              <a href="#/components/pc/footer">Footer</a>
             </div>
           </div>
           <div class="sub-group" data-sub="mo">
@@ -173,35 +173,103 @@
     <main class="content" data-page="components-pc" hidden>
       <div class="page-head"><h1>Components<span class="badge-plat">PC</span></h1><p>데스크톱 웹 기준 컴포넌트입니다. 마우스 호버와 촘촘한 밀도를 전제로 해요.</p></div>
 
-      <section class="section" id="components-pc-button">
-        <h2>Button</h2><p class="desc">크기 3종과 상태 4종입니다.</p>
-        <div class="section-body">
-          <div class="comp-stage">
-            <div class="demo-row">
-              <button class="btn btn-primary lg" data-size="Large">Large</button>
-              <button class="btn btn-primary" data-size="Medium">Medium</button>
-              <button class="btn btn-primary sm" data-size="Small">Small</button>
-            </div>
-            <div class="demo-row">
-              <button class="btn btn-primary">Primary</button>
-              <button class="btn btn-secondary">Secondary</button>
-              <button class="btn btn-ghost">Ghost</button>
-              <button class="btn btn-primary" disabled>Disabled</button>
-            </div>
-          </div>
-          <div class="spec" data-spec="button"></div>
+      <section class="section" id="components-pc-gnb">
+        <h2>GNB</h2>
+        <p class="desc">Global Navigation Bar. 서비스의 주요 메뉴와 공통 기능을 제공해 사용자가 원하는 페이지로 이동하고, 주요 기능에 접근할 수 있도록 하는 컴포넌트입니다.</p>
+        <ul class="bullets">
+          <li>주요 메뉴를 통해 원하는 상품과 서비스로 이동합니다.</li>
+          <li>검색과 전체메뉴 등 공통 기능에 접근할 수 있습니다.</li>
+        </ul>
+
+        <h3 class="sub-h">Anatomy</h3>
+        <p class="sub-desc">GNB를 구성하는 주요 영역과 역할입니다.</p>
+        <div class="gnb-stage">
+          <div class="fit"><div class="fit-size"><div class="fit-inner">
+            <div data-gnb="full"></div>
+            <span class="mk l" style="top:17px"><i class="n">1</i><i class="ln"></i></span>
+            <span class="mk r" style="top:17px"><i class="ln"></i><i class="n">2</i></span>
+            <span class="mk l" style="top:84px"><i class="n">3</i><i class="ln"></i></span>
+            <span class="mk r" style="top:84px"><i class="ln"></i><i class="n">5</i></span>
+            <span class="mk l" style="top:147px"><i class="n">4</i><i class="ln"></i></span>
+          </div></div></div>
+          <ol class="legend">
+            <li><b>1. 브랜드</b><span>로고를 통해 메인 화면으로 이동합니다.</span></li>
+            <li><b>2. 관련 서비스</b><span>관련 서비스로 연결합니다.</span></li>
+            <li><b>3. 주요 메뉴</b><span>서비스의 주요 카테고리로 이동합니다.</span></li>
+            <li><b>4. 세부 메뉴</b><span>상품과 서비스별 카테고리로 이동합니다.</span></li>
+            <li><b>5. 공통 기능 및 바로가기</b><span>검색, 전체메뉴와 주요 기능을 제공합니다.</span></li>
+          </ol>
         </div>
+
+        <h3 class="sub-h">Variants / States</h3>
+        <p class="sub-desc">스크롤 위치에 따른 GNB의 표시 상태와 구성 변화입니다.</p>
+        <div class="gnb-stage">
+          <div class="state-head"><b>Default</b><span>스크롤 위치가 0일 때</span></div>
+          <p class="state-note">페이지 상단에서 전체 탐색 영역을 표시합니다.</p>
+          <div class="fit"><div class="fit-size"><div class="fit-inner"><div data-gnb="full"></div></div></div></div>
+          <div class="state-head second"><b>Scrolled</b><span>스크롤 위치가 0보다 클 때</span></div>
+          <p class="state-note">페이지 스크롤이 시작되면 세부 메뉴와 바로가기 중심의 축약형으로 전환됩니다.</p>
+          <div class="fit"><div class="fit-size"><div class="fit-inner"><div data-gnb="compact"></div></div></div></div>
+        </div>
+
+        <h3 class="sub-h">Spec</h3>
+        <p class="sub-desc">콘텐츠 너비, 영역별 높이 및 메뉴 간 간격을 정의합니다. 표의 값은 화면에 실제 적용된 값을 읽어 표시해요.</p>
+        <div class="gnb-stage">
+          <div class="fit"><div class="fit-size"><div class="fit-inner spec-inner" data-gnb-spec>
+            <div data-gnb="full"></div>
+            <span class="dim-w"><em data-m="w"></em></span>
+            <span class="dim-h"><em data-m="all"></em></span>
+            <span class="auto-zone l"><em>Auto</em></span><span class="auto-zone r"><em>Auto</em></span>
+            <em class="tier" style="top:126px" data-m="top"></em>
+            <em class="tier" style="top:193px" data-m="main"></em>
+            <em class="tier" style="top:256px" data-m="sub"></em>
+          </div></div></div>
+        </div>
+        <div class="spec" data-spec="gnb"></div>
+        <p class="fit-note">※ 목업은 화면 너비에 맞춰 축소해서 보여줘요. 숫자는 실제(1180px 기준) 값이에요.</p>
       </section>
 
-      <section class="section" id="components-pc-input">
-        <h2>Input</h2><p class="desc">기본, 포커스, 에러 상태입니다.</p>
-        <div class="section-body">
-          <div class="comp-stage">
-            <label class="field"><span>이메일</span><input class="input" data-spec-input placeholder="example@email.com"><small>도움말 텍스트</small></label>
-            <label class="field err"><span>비밀번호</span><input class="input" value="1234"><small>8자 이상 입력해 주세요.</small></label>
-          </div>
-          <div class="spec" data-spec="input"></div>
+      <section class="section" id="components-pc-footer">
+        <h2>Footer</h2>
+        <p class="desc">페이지 하단에 서비스 정보와 주요 링크를 제공하여 사용자가 필요한 정보를 확인하고 관련 페이지로 이동할 수 있도록 하는 컴포넌트입니다.</p>
+        <ul class="bullets">
+          <li>서비스 이용에 필요한 정책과 사업자 정보를 제공합니다.</li>
+          <li>관련 서비스 및 공식 채널로 이동할 수 있는 링크를 제공합니다.</li>
+        </ul>
+
+        <h3 class="sub-h">Anatomy</h3>
+        <p class="sub-desc">Footer를 구성하는 정보 영역의 명칭과 역할을 설명합니다.</p>
+        <div class="gnb-stage">
+          <div class="fit"><div class="fit-size"><div class="fit-inner" data-ft-anatomy><div data-footer></div></div></div></div>
+          <ol class="legend">
+            <li><b>1. 정책 링크</b><span>이용약관, 개인정보 처리방침 등 정책과 안내 페이지로 연결합니다.</span></li>
+            <li><b>2. 부가 서비스</b><span>영문 서비스 및 Family Site로 연결합니다.</span></li>
+            <li><b>3. 인증 및 소셜 채널</b><span>인증·수상 정보와 공식 소셜 채널을 제공합니다.</span></li>
+            <li><b>4. 사업자 및 고객지원 정보</b><span>운영사와 수탁업체의 사업자 정보, 고객센터 및 상담시간을 안내합니다.</span></li>
+            <li><b>5. Copyright</b><span>서비스의 저작권 정보를 표시합니다.</span></li>
+          </ol>
         </div>
+
+        <h3 class="sub-h">Variants / States</h3>
+        <p class="sub-desc">Footer의 기본 구성과 표시 형태를 설명합니다.</p>
+        <div class="gnb-stage">
+          <div class="state-head"><b>Default</b></div>
+          <p class="state-note">페이지 하단에 정책 링크, 부가 서비스 및 사업자 정보를 포함한 기본 Footer를 표시합니다.</p>
+          <div class="fit"><div class="fit-size"><div class="fit-inner"><div data-footer></div></div></div></div>
+        </div>
+
+        <h3 class="sub-h">Spec</h3>
+        <p class="sub-desc">Footer의 콘텐츠 너비와 정보 그룹 간 간격을 정의합니다. 표의 값은 화면에 실제 적용된 값을 읽어 표시해요.</p>
+        <div class="gnb-stage">
+          <div class="fit"><div class="fit-size"><div class="fit-inner spec-inner" data-ft-spec>
+            <div data-footer></div>
+            <span class="dim-w"><em data-m="w"></em></span>
+            <span class="dim-h"><em data-m="all"></em></span>
+            <span class="auto-zone l"><em>Auto</em></span><span class="auto-zone r"><em>Auto</em></span>
+          </div></div></div>
+        </div>
+        <div class="spec" data-spec="footer"></div>
+        <p class="fit-note">※ 목업은 화면 너비에 맞춰 축소해서 보여줘요. 숫자는 실제(1180px 기준) 값이에요.</p>
       </section>
       <div class="footer"><span>© Your Company</span><a href="#/components">Components</a></div>
     </main>
@@ -244,6 +312,64 @@
 
   </div>
 </div>
+
+
+<!-- GNB 목업 원본: 아래 3개 영역이 .gnb-frame 안에 들어 있고, JS가 [data-gnb] 자리에 복제해요 -->
+<template id="gnb-tpl">
+  <div class="gnb-frame">
+    <div class="gnb-top"><div class="gnb-container">
+      <span class="gnb-logo" aria-label="T world"><svg viewBox="0 0 31 33" width="31" height="33"><path d="M0 0h31v8.6H20.3V33H10.7V8.6H0z" fill="currentColor"/></svg></span>
+      <div class="gnb-util"><span>T우주</span><span>T roaming</span><span>T membership</span>
+        <svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="8"/><path d="M5.8 7.8L9 11l3.2-3.2"/></svg></div>
+    </div></div>
+    <div class="gnb-main"><div class="gnb-container">
+      <nav class="gnb-menu"><span>상품서비스</span><span>T 다이렉트샵</span><span>혜택</span><span>고객지원</span><span class="my"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="6.5" r="3.5"/><path d="M3.5 17.5c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6z"/></svg>MY</span></nav>
+      <div class="gnb-actions">
+        <span><svg viewBox="0 0 25 25" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.5h7.5v18H14"/><path d="M3 12.5h12M11 8.5l4 4-4 4"/></svg></span>
+        <span><svg viewBox="0 0 25 25" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><path d="M16.5 16.5L22 22"/></svg></span>
+        <span><svg viewBox="0 0 25 25" width="25" height="25" fill="currentColor"><rect x="0" y="3.5" width="25" height="2"/><rect x="0" y="12.5" width="25" height="2"/><rect x="0" y="21.5" width="25" height="2"/></svg></span>
+      </div>
+    </div></div>
+    <div class="gnb-lnb"><div class="gnb-container">
+      <nav class="gnb-sub"><span>휴대폰<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></span><span>인터넷/B tv<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></span><span>USIM/eSIM<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></span><span>갤럭시 브랜드관</span><span>Apple 브랜드관</span><span>액세서리<svg viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></span><span>휴대폰 지원금</span><span>기획전</span></nav>
+      <div class="gnb-shortcuts"><span>장바구니<svg viewBox="0 0 10 10" width="9.5" height="9.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 1.5L7 5 3.5 8.5"/></svg></span><span>티다 웰컴북<svg viewBox="0 0 10 10" width="9.5" height="9.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 1.5L7 5 3.5 8.5"/></svg></span><span>티다 가이드북<svg viewBox="0 0 10 10" width="9.5" height="9.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 1.5L7 5 3.5 8.5"/></svg></span></div>
+    </div></div>
+  </div>
+</template>
+
+
+<template id="ft-tpl">
+  <div class="gnb-frame ft-frame"><div class="ft-container">
+    <div class="ft-wrap1">
+      <div class="ft-left">
+        <nav class="ft-menu"><span class="nosep">T direct shop 이용약관</span><span>이용약관</span><span><b>개인정보 처리방침</b></span><span><b>개인정보 이용내역</b></span><span>프라이버시 센터</span><span>이메일 무단 수집거부</span><span>분쟁처리절차</span><span>이용자 피해예방 가이드</span><span class="nosep">선택약정 할인</span><span>책임의 한계와 법적고지</span><span>마케팅 활용 동의 조회</span><span>동의정보 지킴이</span></nav>
+        <div class="ft-btns"><span class="ft-btn">이메일 문의</span><span class="ft-btn">전체메뉴</span><span class="ft-blue">이동통신 서비스 및 단말장치 온라인 판매 가이드라인</span></div>
+      </div>
+      <div class="ft-right">
+        <div class="row"><span class="ft-dark" style="width:157px">T direct shop English</span><span class="ft-dark" style="width:90px;justify-content:space-between;padding:0 17px">English <svg viewBox="0 0 6 10" width="6" height="10" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4-4 4"/></svg></span></div>
+        <span class="ft-family">Family Site <svg viewBox="0 0 10 6" width="10" height="6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l4 4 4-4"/></svg></span>
+      </div>
+    </div>
+    <div class="ft-wrap2">
+      <div class="ft-logo-row">
+        <div class="ft-certs">
+          <span class="cert"><i></i><b>국가고객만족도<br>29년 연속 1위</b></span>
+          <span class="cert"><i></i><b>한국서비스품질지수<br>27년 연속 1위</b></span>
+          <span class="cert"><i></i><b>한국산업고객만족도<br>역대 28년 1위</b></span>
+          <span class="wise">Wise User</span><span class="seal"></span><span class="seal"></span><span class="seal"></span>
+        </div>
+        <div class="ft-soc"><i>X</i><i>f</i><i>N</i><i>▶</i><i>◎</i></div>
+      </div>
+      <div class="ft-lines">
+        <p><span>에스케이텔레콤㈜ 서울특별시 중구 을지로 65</span><span>대표이사/사장 : 정재헌</span><span>사업자등록번호 : 104-81-37225</span><span>통신판매업신고(번호) : 2004-서울중구-2923</span><span>전자우편주소 : tdirectshop@sktelecom.com</span><span class="ft-btn">사업자정보확인</span></p>
+        <p><span>호스팅 사업자 Amazon Web Service(AWS)</span></p>
+        <p><span>피에스앤마케팅㈜ 수탁운영업체 : 서울특별시 마포구 마포대로 144(공덕동, 마포티타운)</span><span>사장 : 오남주</span><span>사업자등록번호 : 104-86-20016</span><span>통신판매업신고(번호) : 2020-서울마포-1276</span><span class="ft-btn">사업자정보확인</span></p>
+        <p><span>모바일 구매/T 기프트 고객센터 : 국번없이 1599-0111(유료/유선. 타사 고객) 또는 1525(무료/SK텔레콤 휴대폰)</span><span>상담시간 평일 09:00~20:00, 토요일 10:00~20:00</span></p>
+      </div>
+      <div class="ft-copy">COPYRIGHT © SK TELECOM CO., LTD. ALL RIGHTS RESERVED.</div>
+    </div>
+  </div></div>
+</template>
 
 <div class="toast" id="toast"></div>
 <script src="config.js"></script>
