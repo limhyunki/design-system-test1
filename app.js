@@ -64,7 +64,7 @@ function route() {
   const shown = pages.find((p) => p.dataset.page === key);
   pages.forEach((p) => (p.hidden = p !== shown));
   // 컴포넌트 · Foundations는 한 번에 하나씩: #/components/pc/gnb, #/foundations/color (경로가 없으면 첫 번째)
-  const pre = plat ? `components-${plat}-` : (top === "foundations" || top === "brand") ? `${top}-` : null;
+  const pre = plat ? `components-${plat}-` : (top === "foundations" || top === "brand" || top === "icons") ? `${top}-` : null;
   if (pre) {
     const secs = [...shown.querySelectorAll(".section")];
     if (!section || !secs.some((s) => s.id === pre + section)) section = secs[0].id.replace(pre, "");
@@ -87,7 +87,7 @@ function route() {
   document.querySelectorAll(".side-sub a").forEach((a) =>
     a.classList.toggle("active", !!section && a.getAttribute("href") === base + section));
 
-  const TITLES = { overview: "Overview", brand: "Brand", foundations: "Foundations", components: "Components" };
+  const TITLES = { overview: "Overview", brand: "Brand", foundations: "Foundations", icons: "Icon Library", components: "Components" };
   document.getElementById("topbarTitle").textContent = (TITLES[top] || "Overview") + (plat ? ` · ${plat.toUpperCase()}` : "");
   document.body.classList.remove("nav-open");
 
