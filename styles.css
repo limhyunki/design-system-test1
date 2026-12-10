@@ -579,3 +579,59 @@ body { word-break: keep-all; overflow-wrap: break-word; }
 .ic-tabs a { padding: 8px 20px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--text-sub); }
 .ic-tabs a.on { background: #fff; color: var(--text); box-shadow: 0 1px 3px rgba(20,30,60,.12); }
 .ic-tabs + .desc { margin-top: 20px; }
+
+/* ================= Components > MO > Radio ================= */
+.sub-cap { padding: 10px 0 2px; font-size: 13px; font-weight: 700; color: var(--text-sub); letter-spacing: .02em; }
+.side-sub a.indent { padding-left: 12px; }
+.rd { --u: 1px; display: inline-flex; align-items: flex-start; gap: calc(8 * var(--u)); font-family: "Noto Sans CJK KR", "Noto Sans KR", "Apple SD Gothic Neo", var(--font), sans-serif; font-weight: 500; font-size: calc(14 * var(--u)); line-height: calc(24 * var(--u)); color: #000; white-space: nowrap; }
+.rd.x15 { --u: 1.5px; } .rd.x3 { --u: 3px; }
+.rd-ico { height: calc(24 * var(--u)); display: flex; align-items: center; }
+.rd-c { box-sizing: border-box; position: relative; display: block; width: calc(20 * var(--u)); height: calc(20 * var(--u)); border-radius: 50%; background: #fff; border: var(--u) solid #bfbfbf; }
+.rd.sm .rd-c { width: calc(16 * var(--u)); height: calc(16 * var(--u)); }
+.rd.on .rd-c { background: #4130DF; border-color: #4130DF; }
+.rd.on .rd-c::after { content: ""; position: absolute; left: 50%; top: 50%; width: calc(9 * var(--u)); height: calc(9 * var(--u)); border-radius: 50%; background: #fff; transform: translate(-50%, -50%); }
+.rd.sm.on .rd-c::after { width: calc(7 * var(--u)); height: calc(7 * var(--u)); }
+.rd.dis { color: #bfbfbf; } .rd.dis .rd-c { border-color: #e1e1e1; }
+.rd.dis.on .rd-c { background: #fff; border-color: #bfbfbf; } .rd.dis.on .rd-c::after { background: #bfbfbf; }
+.rd-grid { display: flex; flex-wrap: wrap; gap: 28px 36px; margin-top: 4px; }
+.rd-cell b { white-space: nowrap; }
+.rd-cell { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.rd-cell b { font-size: 13px; } .rd-cell small { font-size: 12px; color: var(--text-sub); margin-bottom: 10px; }
+.rd-anat { position: relative; display: flex; justify-content: center; gap: 160px; padding: 100px 40px 110px; }
+.rdk { position: absolute; z-index: 2; } 
+.rdk .n { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #000; color: #fff; font: 700 13px/1 var(--font); font-style: normal; position: absolute; }
+.rdk .ln { position: absolute; border: 0 dotted #000; }
+.rdk .dt { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #000; }
+.rd-specs { display: flex; flex-wrap: wrap; gap: 24px 8px; justify-content: space-around; }
+.rd-spec { position: relative; width: 300px; }
+.rd-spec-t { display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; font-size: 13px; }
+.rd-spec-t span { color: var(--text-sub); font-size: 12px; }
+.rd-spec-box { position: relative; display: flex; justify-content: center; padding: 90px 0 100px; --red: #f24822; --pink: #e5199b; --teal: #0fa5a5; }
+.rd-spec .rb { position: absolute; z-index: 4; font: 600 11px/1 var(--font); color: #fff; background: var(--red); padding: 3px 5px; border-radius: 3px; white-space: nowrap; }
+.rd-spec .rb.p { background: var(--pink); } .rd-spec .rb.t { background: var(--teal); }
+.rd-spec .rl { position: absolute; background: var(--red); z-index: 3; }
+.rd-spec .rl.p { background: var(--pink); }
+.rd-spec .rg { position: absolute; z-index: 1; background: repeating-linear-gradient(135deg, rgba(229,25,155,.5) 0 1px, rgba(229,25,155,.08) 1px 5px); border: 1px dashed var(--pink); box-sizing: border-box; }
+@media (max-width: 760px) { .rdk, .rd-spec .rb, .rd-spec .rl, .rd-spec .rg { display: none; } .rd-anat { gap: 40px; padding: 30px 0; flex-wrap: wrap; } .rd-spec-box { padding: 40px 0; } .rd.x3 { --u: 2px; } }
+
+/* ---- Checkbox (Radio 스타일 확장) ---- */
+.rd.ck .rd-c { display: block; }
+.rd.ck .rd-c::after { display: none; }
+.ck-s { position: absolute; left: calc(-1 * var(--u)); top: calc(-1 * var(--u)); width: calc(20 * var(--u)); height: calc(20 * var(--u)); fill: none; stroke: #bfbfbf; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.rd.ck.on .ck-s { stroke: #fff; }
+.rd.ck.dis .ck-s { stroke: #e1e1e1; }
+.rd.ck.dis.on .rd-c { background: #e1e1e1; border-color: #e1e1e1; }
+.rd.ck.dis.on .ck-s { stroke: #fff; }
+.rd.ck.sm .rd-c, .rd.ck.sm.dis.on .rd-c { background: none; border: 0; }
+.rd.ck.sm .ck-s { left: calc(2 * var(--u)); top: calc(2 * var(--u)); width: calc(12 * var(--u)); height: calc(12 * var(--u)); stroke-width: 2.4; stroke: #bfbfbf; }
+.rd.ck.sm.on .ck-s { stroke: #4130DF; }
+.rd.ck.sm.dis .ck-s, .rd.ck.sm.dis.on .ck-s { stroke: #e1e1e1; }
+/* 사이드바: Control 상위/하위 메뉴 */
+.sub-sub { display: flex; flex-direction: column; }
+.subsub-toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 6px 0; font-size: 14px; font-weight: 600; color: var(--text-sub); text-align: left; }
+.subsub-toggle .chev { width: 13px; height: 13px; opacity: .6; transition: transform .2s; }
+.sub-sub.open > .subsub-toggle .chev { transform: rotate(180deg); }
+.sub-sub.has-active > .subsub-toggle { color: var(--text); }
+.subsub-links { display: none; flex-direction: column; padding-left: 12px; }
+.sub-sub.open > .subsub-links { display: flex; }
+.subsub-links a { padding: 5px 0; font-size: 14px; }
