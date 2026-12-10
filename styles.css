@@ -635,3 +635,13 @@ body { word-break: keep-all; overflow-wrap: break-word; }
 .subsub-links { display: none; flex-direction: column; padding-left: 12px; }
 .sub-sub.open > .subsub-links { display: flex; }
 .subsub-links a { padding: 5px 0; font-size: 14px; }
+
+/* ================= Components > MO > Toggle ================= */
+.tg { --u: 1px; display: inline-flex; align-items: center; gap: calc(8 * var(--u)); font-family: "Noto Sans CJK KR", "Noto Sans KR", "Apple SD Gothic Neo", var(--font), sans-serif; font-weight: 400; font-size: calc(13 * var(--u)); line-height: calc(20 * var(--u)); color: #444; white-space: nowrap; }
+.tg.x15 { --u: 1.5px; } .tg.x3 { --u: 3px; }
+.tg-t { position: relative; flex: none; width: calc(42 * var(--u)); height: calc(24 * var(--u)); border-radius: 999px; background: #e1e1e1; }
+.tg-h { position: absolute; top: calc(4 * var(--u)); left: calc(4 * var(--u)); width: calc(16 * var(--u)); height: calc(16 * var(--u)); border-radius: 50%; background: #fff; box-shadow: 0 var(--u) var(--u) rgba(0,0,0,.25); }
+.tg.on .tg-t { background: #4130DF; } .tg.on .tg-h { left: calc(22 * var(--u)); }
+.tg.dis.on .tg-t { background: #909090; } .tg.dis.on .tg-h { background: #bfbfbf; }
+.tg.dis:not(.on) .tg-h { background: #efefef; }
+.rd-spec.wide { width: 380px; }
