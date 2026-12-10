@@ -61,12 +61,10 @@
       </div>
 
       <div class="side-group" data-group="icons">
-        <button class="side-link" data-toggle="icons">Icon Library
+        <button class="side-link" data-toggle="icons">Library
           <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6l4 4 4-4"/></svg></button>
         <div class="side-sub">
-          <a href="#/icons/display">Display</a>
-          <a href="#/icons/spot">Spot</a>
-          <a href="#/icons/ui">UI</a>
+          <a href="#/icons/display" data-match="display,spot,ui">Icons</a>
         </div>
       </div>
     </nav>
@@ -101,9 +99,9 @@
         <a class="home-card soon link" href="#/components">
           <svg class="ico" viewBox="0 0 28 28"><rect x="11" y="3" width="6" height="6" rx="1" transform="rotate(45 14 6)"/><rect x="11" y="19" width="6" height="6" rx="1" transform="rotate(45 14 22)"/><rect x="3" y="11" width="6" height="6" rx="1" transform="rotate(45 6 14)"/><rect x="19" y="11" width="6" height="6" rx="1" transform="rotate(45 22 14)"/></svg>
           <div class="row"><span class="l">Components <span class="badge">준비 중</span></span><svg class="arrow" viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5"/></svg></div></a>
-        <a class="home-card link" href="#/icons">
+        <a class="home-card soon link" href="#/icons">
           <svg class="ico" viewBox="0 0 28 28"><rect x="4" y="4" width="8" height="8" rx="2"/><rect x="16" y="4" width="8" height="8" rx="2"/><rect x="4" y="16" width="8" height="8" rx="2"/><circle cx="20" cy="20" r="4"/></svg>
-          <div class="row"><span class="l">Icon Library</span><svg class="arrow" viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5"/></svg></div></a>
+          <div class="row"><span class="l">Library <span class="badge">준비 중</span></span><svg class="arrow" viewBox="0 0 20 20"><path d="M4 10h12M11 5l5 5-5 5"/></svg></div></a>
       </div>
     
       <section class="home-section">
@@ -288,21 +286,24 @@
 
     <!-- ICONS -->
     <main class="content" data-page="icons" hidden>
-      <div class="page-head"><h1>Icon Library</h1><p>아이콘을 클릭하면 SVG 다운로드 · 코드 복사 · 이름 복사를 할 수 있습니다.</p></div>
+      <div class="page-head"><h1>Library</h1><p>아이콘을 클릭하면 SVG 다운로드 · 코드 복사 · 이름 복사를 할 수 있습니다.</p></div>
       <section class="section" id="icons-display">
-        <h2>Display</h2>
+        <h2>Icons</h2>
+        <div class="tabs ic-tabs"><a href="#/icons/display" class="on">Display</a><a href="#/icons/spot">Spot</a><a href="#/icons/ui">UI</a></div>
         <p class="desc">96px 대형 아이콘입니다. 안내·완료·오류 등 화면 중심에 쓰이며, 검정 기본 스타일입니다.</p>
         <div class="ic-bar"><input class="ic-search" type="search" placeholder="아이콘 이름 검색" data-ic-search="display"><span class="ic-count" data-ic-count="display"></span></div>
         <div class="ic-grid" data-ic-grid="display"></div>
       </section>
       <section class="section" id="icons-spot">
-        <h2>Spot</h2>
+        <h2>Icons</h2>
+        <div class="tabs ic-tabs"><a href="#/icons/display">Display</a><a href="#/icons/spot" class="on">Spot</a><a href="#/icons/ui">UI</a></div>
         <p class="desc">48px 중형 아이콘입니다. 리스트·카드·안내 영역에 쓰이며, 검정 기본 스타일입니다.</p>
         <div class="ic-bar"><input class="ic-search" type="search" placeholder="아이콘 이름 검색" data-ic-search="spot"><span class="ic-count" data-ic-count="spot"></span></div>
         <div class="ic-grid" data-ic-grid="spot"></div>
       </section>
       <section class="section" id="icons-ui">
-        <h2>UI</h2>
+        <h2>Icons</h2>
+        <div class="tabs ic-tabs"><a href="#/icons/display">Display</a><a href="#/icons/spot">Spot</a><a href="#/icons/ui" class="on">UI</a></div>
         <p class="desc">24px 기준 UI 아이콘입니다. 20·16px 등 사이즈 변형은 Figma Icon Library를 참고하세요.</p>
         <div class="ic-bar"><input class="ic-search" type="search" placeholder="아이콘 이름 검색" data-ic-search="ui"><span class="ic-count" data-ic-count="ui"></span></div>
         <div class="ic-grid" data-ic-grid="ui"></div>

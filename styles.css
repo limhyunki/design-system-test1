@@ -574,3 +574,8 @@ body { word-break: keep-all; overflow-wrap: break-word; }
 .mfs-b { position: absolute; z-index: 4; font: 600 11px/1 var(--font); color: #fff; background: var(--red); padding: 3px 5px; border-radius: 3px; white-space: nowrap; }
 .mfs-b.p { background: var(--pink); }
 @media (max-width: 760px) { .mf-anat, .mf-spec { padding-left: 0; padding-right: 0; } .mfk, .mfs-pad, .mfs-line, .mfs-b { display: none; } .mf-anat { width: 100%; } }
+
+.ic-tabs { margin-top: 28px; }
+.ic-tabs a { padding: 8px 20px; border-radius: 999px; font-size: 14px; font-weight: 600; color: var(--text-sub); }
+.ic-tabs a.on { background: #fff; color: var(--text); box-shadow: 0 1px 3px rgba(20,30,60,.12); }
+.ic-tabs + .desc { margin-top: 20px; }

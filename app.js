@@ -85,9 +85,9 @@ function route() {
   });
   const base = plat ? `#/${top}/${plat}/` : `#/${top}/`;
   document.querySelectorAll(".side-sub a").forEach((a) =>
-    a.classList.toggle("active", !!section && a.getAttribute("href") === base + section));
+    a.classList.toggle("active", !!section && (a.getAttribute("href") === base + section || (a.dataset.match || "").split(",").includes(section))));
 
-  const TITLES = { overview: "Overview", brand: "Brand", foundations: "Foundations", icons: "Icon Library", components: "Components" };
+  const TITLES = { overview: "Overview", brand: "Brand", foundations: "Foundations", icons: "Library", components: "Components" };
   document.getElementById("topbarTitle").textContent = (TITLES[top] || "Overview") + (plat ? ` · ${plat.toUpperCase()}` : "");
   document.body.classList.remove("nav-open");
 
