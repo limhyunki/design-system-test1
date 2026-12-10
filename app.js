@@ -94,6 +94,7 @@ function route() {
   renderSpecs(shown);
   renderGnb(shown);
   renderFooter(shown);
+  renderMoFooter(shown);
   const id = plat ? `components-${plat}-${section}` : `${top}-${section}`;
   const target = section && document.getElementById(id);
   if (pre) window.scrollTo(0, 0); else if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
@@ -216,7 +217,70 @@ function renderFooter(page) {
     ["Color", ["Text #333 · Info #888 · Line #ccc / #e4e4e4 · Dark #3b394f"]]
   ]);
 }
-window.addEventListener("resize", () => { const p = document.querySelector("[data-page]:not([hidden])"); renderGnb(p); renderFooter(p); });
+
+/* ---------- MO Footer: 목업 복제 · Anatomy 마커 · Spec 치수 (실제 렌더 값에서 읽음) ---------- */
+const ftmTpl = document.getElementById("ftm-tpl");
+document.querySelectorAll("[data-mfooter]").forEach((s) => s.appendChild(ftmTpl.content.cloneNode(true)));
+function renderMoFooter(page) {
+  if (!page || !page.querySelector("[data-mfooter]")) return;
+  const el = (cls, css, html) => { const e = document.createElement("span"); e.className = cls; Object.assign(e.style, css); if (html) e.innerHTML = html; return e; };
+  const an = page.querySelector("[data-mf-anatomy]");
+  if (an) {
+    an.querySelectorAll(".mfk").forEach((m) => m.remove());
+    const ar = an.getBoundingClientRect(), mf = an.querySelector(".mf").getBoundingClientRect();
+    if (ar.width > 0 && mf.left - ar.left > 60) {
+      [[1, ".mf-policy", "l"], [2, ".mf-tit b", "l"], [3, ".mf-link", "r"], [4, ".mf-co", "r"], [5, ".mf-copy", "l"], [6, ".mf", "r"]].forEach(([n, sel, side]) => {
+        const t = an.querySelector(sel).getBoundingClientRect(), top = t.top + t.height / 2 - ar.top - 13;
+        const m = el(`mfk ${side}`, { top: top + "px" }, side === "l" ? `<i class="n">${n}</i><i class="ln"></i>` : `<i class="ln"></i><i class="n">${n}</i>`);
+        if (side === "l") { m.style.left = "0px"; m.style.width = (t.left - ar.left) + "px"; }
+        else { m.style.right = "0px"; m.style.width = (ar.right - t.right) + "px"; }
+        an.appendChild(m);
+      });
+    }
+  }
+  const sp = page.querySelector("[data-mf-spec]");
+  if (!sp) return;
+  sp.querySelectorAll(".mfs-pad, .mfs-line, .mfs-b").forEach((e) => e.remove());
+  const mfEl = sp.querySelector(".mf"), sr = sp.getBoundingClientRect(), r = mfEl.getBoundingClientRect();
+  const cs = getComputedStyle(mfEl), pt = parseFloat(cs.paddingTop), pb = parseFloat(cs.paddingBottom), pl = parseFloat(cs.paddingLeft);
+  const L = r.left - sr.left, T = r.top - sr.top, W = r.width, H = r.height;
+  const gapOf = (sel) => parseFloat(getComputedStyle(mfEl.querySelector(sel)).rowGap);
+  if (sr.width > 0 && L > 60) {
+    sp.append(
+      el("mfs-pad", { left: L + "px", top: T + "px", width: W + "px", height: pt + "px" }),
+      el("mfs-pad", { left: L + "px", top: T + H - pb + "px", width: W + "px", height: pb + "px" }),
+      el("mfs-pad", { left: L + "px", top: T + pt + "px", width: pl + "px", height: H - pt - pb + "px" }),
+      el("mfs-pad", { left: L + W - pl + "px", top: T + pt + "px", width: pl + "px", height: H - pt - pb + "px" }),
+      el("mfs-line", { left: L + "px", top: T - 26 + "px", width: W + "px", height: "1px" }),
+      el("mfs-line", { left: L + "px", top: T - 29 + "px", width: "1px", height: "7px" }),
+      el("mfs-line", { left: L + W - 1 + "px", top: T - 29 + "px", width: "1px", height: "7px" }),
+      el("mfs-b", { left: L + W / 2 - 30 + "px", top: T - 46 + "px" }, `${Math.round(W)} (fill)`),
+      el("mfs-line", { left: L + W + 28 + "px", top: T + "px", width: "1px", height: H + "px" }),
+      el("mfs-line", { left: L + W + 25 + "px", top: T + "px", width: "7px", height: "1px" }),
+      el("mfs-line", { left: L + W + 25 + "px", top: T + H - 1 + "px", width: "7px", height: "1px" }),
+      el("mfs-b", { left: L + W + 38 + "px", top: T + H / 2 - 7 + "px" }, `${Math.round(H)} (hug)`),
+      el("mfs-b p", { left: L + W / 2 - 6 + "px", top: T + pt / 2 - 7 + "px" }, `${pt}`),
+      el("mfs-b p", { left: L + W / 2 - 6 + "px", top: T + H - pb / 2 - 7 + "px" }, `${pb}`),
+      el("mfs-b p", { left: L - 34 + "px", top: T + H / 2 - 7 + "px" }, `${pl}`)
+    );
+  }
+  const num = (sel, p) => parseFloat(getComputedStyle(mfEl.querySelector(sel))[p]);
+  const f = (sel) => { const c = getComputedStyle(mfEl.querySelector(sel)); return `${c.fontSize} / ${c.fontWeight} / ${c.lineHeight}`; };
+  specTable(page.querySelector('.spec[data-spec="mfooter"]'), ["값"], [
+    ["Width", [`${Math.round(W)}px (fill)`]],
+    ["Height", [`${Math.round(H)}px (hug)`]],
+    ["Padding (상/하)", [`${pt}px / ${pb}px`]],
+    ["Padding (좌/우)", [`${pl}px / ${parseFloat(cs.paddingRight)}px`]],
+    ["Gap · 영역 사이", [`${gapOf(".mf-in")}px`]],
+    ["Gap · 업체명 ↔ 목록", [`${gapOf(".mf-blk")}px`]],
+    ["Gap · 정책 링크 / 구분선", [`${num(".mf-policy", "columnGap")}px / 1×10`]],
+    ["Typography · 제목", [f(".mf-tit b")]],
+    ["Typography · 목록", [f(".mf-list p")]],
+    ["Background / Border", [`#F5F5F5 / ${cs.borderTopWidth} #E1E1E1`]]
+  ]);
+}
+
+window.addEventListener("resize", () => { const p = document.querySelector("[data-page]:not([hidden])"); renderGnb(p); renderFooter(p); renderMoFooter(p); });
 
 window.addEventListener("hashchange", route);
 

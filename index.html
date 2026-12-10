@@ -54,8 +54,7 @@
           <div class="sub-group" data-sub="mo">
             <button class="sub-toggle" data-subtoggle="mo">MO <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6l4 4 4-4"/></svg></button>
             <div class="sub-links">
-              <a href="#/components/mo/button">Button</a>
-              <a href="#/components/mo/input">Input</a>
+              <a href="#/components/mo/footer">Footer</a>
             </div>
           </div>
         </div>
@@ -433,35 +432,42 @@
     <main class="content" data-page="components-mo" hidden>
       <div class="page-head"><h1>Components<span class="badge-plat">MO</span></h1><p>모바일 기준 컴포넌트입니다. 터치 영역을 넉넉히 확보한 크기예요.</p></div>
 
-      <section class="section" id="components-mo-button">
-        <h2>Button</h2><p class="desc">크기 3종과 상태 4종입니다.</p>
-        <div class="section-body">
-          <div class="comp-stage">
-            <div class="demo-row">
-              <button class="btn btn-primary lg" data-size="Large">Large</button>
-              <button class="btn btn-primary" data-size="Medium">Medium</button>
-              <button class="btn btn-primary sm" data-size="Small">Small</button>
-            </div>
-            <div class="demo-row">
-              <button class="btn btn-primary">Primary</button>
-              <button class="btn btn-secondary">Secondary</button>
-              <button class="btn btn-ghost">Ghost</button>
-              <button class="btn btn-primary" disabled>Disabled</button>
-            </div>
-          </div>
-          <div class="spec" data-spec="button"></div>
-        </div>
-      </section>
+      <section class="section" id="components-mo-footer">
+        <h2>Footer</h2>
+        <p class="desc">페이지 하단에 서비스 정보와 주요 링크를 제공하여 사용자가 필요한 정보를 확인하고 관련 페이지로 이동할 수 있도록 하는 컴포넌트입니다.</p>
+        <ul class="bullets">
+          <li>서비스 이용에 필요한 정책과 사업자 정보를 제공합니다.</li>
+          <li>관련 서비스 및 공식 채널로 이동할 수 있는 링크를 제공합니다.</li>
+        </ul>
 
-      <section class="section" id="components-mo-input">
-        <h2>Input</h2><p class="desc">기본, 포커스, 에러 상태입니다.</p>
-        <div class="section-body">
-          <div class="comp-stage">
-            <label class="field"><span>이메일</span><input class="input" data-spec-input placeholder="example@email.com"><small>도움말 텍스트</small></label>
-            <label class="field err"><span>비밀번호</span><input class="input" value="1234"><small>8자 이상 입력해 주세요.</small></label>
-          </div>
-          <div class="spec" data-spec="input"></div>
+        <h3 class="sub-h">Anatomy</h3>
+        <p class="sub-desc">Footer를 구성하는 주요 영역과 역할을 설명합니다.</p>
+        <div class="gnb-stage">
+          <div class="mf-anat" data-mf-anatomy><div data-mfooter></div></div>
+          <ol class="legend">
+            <li><b>1. 정책 링크</b><span>개인정보처리방침 · 개인정보이용내역 링크입니다. Bold 11 / 15, 1×10 구분선과 gap 6입니다.</span></li>
+            <li><b>2. 업체명</b><span>운영 · 수탁 업체명입니다. Bold 11 / 15이며 오른쪽에 사업자정보 링크가 붙습니다.</span></li>
+            <li><b>3. 사업자정보 링크</b><span>사업자 정보 확인 페이지로 이동하는 텍스트 버튼(button/text)입니다. Regular 11, 파란색입니다.</span></li>
+            <li><b>4. 사업자 정보</b><span>대표, 사업자등록번호, 주소, 고객센터 등입니다. Regular 11 / 18 목록입니다.</span></li>
+            <li><b>5. Copyright</b><span>저작권 정보입니다. Regular 11, 회색(#8D8D8D)입니다.</span></li>
+            <li><b>6. 컨테이너</b><span>#F5F5F5 배경, 위아래 padding 25 · 좌우 16, 영역 사이 gap 15입니다.</span></li>
+          </ol>
         </div>
+
+        <h3 class="sub-h">Variants / States</h3>
+        <p class="sub-desc">Footer의 기본 구성과 표시 형태를 설명합니다.</p>
+        <div class="gnb-stage">
+          <div class="state-head"><b>Default</b><span>: type</span></div>
+          <p class="state-note">페이지 하단에 정책 링크, 사업자 정보 및 저작권 정보를 포함한 기본 Footer를 표시합니다.</p>
+          <div class="mf-center"><div data-mfooter></div></div>
+        </div>
+
+        <h3 class="sub-h">Spec</h3>
+        <p class="sub-desc">Footer의 내부 여백과 정보 영역 간 간격을 정의합니다. 너비는 화면에 맞춰 늘어나며(fill), 높이는 콘텐츠에 따라 늘어납니다(hug). 표의 값은 화면에 실제 적용된 값을 읽어 표시해요.</p>
+        <div class="gnb-stage">
+          <div class="mf-spec" data-mf-spec><div data-mfooter></div></div>
+        </div>
+        <div class="spec" data-spec="mfooter"></div>
       </section>
       <div class="footer"><span>© Your Company</span><a href="#/components">Components</a></div>
     </main>
@@ -523,6 +529,20 @@
         <p><span>모바일 구매/T 기프트 고객센터 : 국번없이 1599-0111(유료/유선. 타사 고객) 또는 1525(무료/SK텔레콤 휴대폰)</span><span>상담시간 평일 09:00~20:00, 토요일 10:00~20:00</span></p>
       </div>
       <div class="ft-copy">COPYRIGHT © SK TELECOM CO., LTD. ALL RIGHTS RESERVED.</div>
+    </div>
+  </div></div>
+</template>
+
+<template id="ftm-tpl">
+  <div class="mf"><div class="mf-in">
+    <div class="mf-policy"><b>개인정보처리방침</b><i></i><b>개인정보이용내역</b></div>
+    <div class="mf-blk">
+      <div class="mf-tit"><b>에스케이텔레콤(주)</b><a class="mf-link">사업자정보</a></div>
+      <div class="mf-list mf-co"><p>대표이사/사장:정재헌</p><p>사업자등록번호:104-81-37225</p><p>통신판매업신고(번호) : 2004-서울중구-2923</p><p>서울특별시 중구 을지로 65ㅣ고객센터:1599-0111</p><p>전자우편주소 : tdirectshop@sktelecom.com</p><p>호스팅서비스제공 : Amazon Web Service(AWS)</p></div>
+    </div>
+    <div class="mf-blk">
+      <div class="mf-tit"><b>수탁운영업체 ㅣ피에스앤마케팅(주)</b><a class="mf-link">사업자정보</a></div>
+      <div class="mf-list"><p class="pre">사장:오남주  사업자등록번호:104-86-20016</p><p>통신판매업신고(번호) : 2020-서울마포-1276</p><p>서울특별시 마포구 마포대로 144(공덕동, 마포티타운)</p><p>고객센터:1599-0111</p><p class="mf-copy">© SK TELECOM., LTD</p></div>
     </div>
   </div></div>
 </template>
