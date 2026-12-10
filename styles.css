@@ -688,3 +688,5 @@ body { word-break: keep-all; overflow-wrap: break-word; }
 .bt-ctable .sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; border: 1px solid rgba(0,0,0,.12); margin: 0 6px -2px 0; vertical-align: baseline; } .bt-ctable td .sw ~ .sw { margin-left: 8px; }
 .spec-scroll { overflow-x: auto; }
 @media (max-width: 760px) { .bt-anat, .bt-spec-box { padding: 20px 0; flex-wrap: wrap; gap: 14px; } .bt-spec .rb, .bt-spec .rl, .bt-spec .rg, .bt-anat .rdk { display: none; } .bt.h60, .bt.lg { width: min(300px, 100%); } .bt.x15, .bt.x09, .bt.x06 { --u: 1px; } .bt.x15.h60, .bt.x15.lg { width: 100%; } }
+
+.side-divider { border: 0; border-top: 1px solid #e1e1e1; margin: 10px 0 8px; }
