@@ -86,6 +86,11 @@ function route() {
   const base = plat ? `#/${top}/${plat}/` : `#/${top}/`;
   document.querySelectorAll(".side-sub a").forEach((a) =>
     a.classList.toggle("active", !!section && (a.getAttribute("href") === base + section || (a.dataset.match || "").split(",").includes(section))));
+  document.querySelectorAll(".sub-sub").forEach((g) => {
+    const on = !!g.querySelector("a.active");
+    g.classList.toggle("has-active", on);
+    g.classList.toggle("open", on || g.dataset.keep === "1");
+  });
 
   const TITLES = { overview: "Overview", brand: "Brand", foundations: "Foundations", icons: "Library", components: "Components" };
   document.getElementById("topbarTitle").textContent = (TITLES[top] || "Overview") + (plat ? ` · ${plat.toUpperCase()}` : "");
@@ -95,6 +100,8 @@ function route() {
   renderGnb(shown);
   renderFooter(shown);
   renderMoFooter(shown);
+  renderRadio(shown);
+  renderToggle(shown);
   const id = plat ? `components-${plat}-${section}` : `${top}-${section}`;
   const target = section && document.getElementById(id);
   if (pre) window.scrollTo(0, 0); else if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
@@ -280,7 +287,145 @@ function renderMoFooter(page) {
   ]);
 }
 
-window.addEventListener("resize", () => { const p = document.querySelector("[data-page]:not([hidden])"); renderGnb(p); renderFooter(p); renderMoFooter(p); });
+/* ---------- Radio / Checkbox: Anatomy 마커 · Spec 치수 (실제 렌더 값에서 읽음) ---------- */
+function renderRadio(page) {
+  if (!page) return;
+  page.querySelectorAll("[data-rd-root]").forEach((root) => {
+    if (root.offsetParent === null) return;
+    const isCk = root.dataset.rdKind === "checkbox";
+    const mk = (cls, css, html) => { const e = document.createElement("span"); e.className = cls; Object.assign(e.style, css); if (html) e.innerHTML = html; return e; };
+    const an = root.querySelector("[data-rd-anatomy]");
+    an.querySelectorAll(".rdk").forEach((m) => m.remove());
+    const ar = an.getBoundingClientRect(), rds = an.querySelectorAll(".rd");
+    if (ar.width > 400) {
+      const pt = (el, fx, fy) => { const r = el.getBoundingClientRect(); return [r.left - ar.left + r.width * fx, r.top - ar.top + r.height * fy]; };
+      const add = (n, [x, y], dir, len) => {
+        const m = mk("rdk", { left: x + "px", top: y + "px" });
+        const ln = mk("ln"), dt = mk("dt"), nn = mk("n", {}, n);
+        if (dir === "l") { Object.assign(ln.style, { left: -len + "px", top: "-1px", width: len + "px", borderTopWidth: "2px" }); Object.assign(nn.style, { left: -len - 24 + "px", top: "-12px" }); }
+        if (dir === "u") { Object.assign(ln.style, { left: "-1px", top: -len + "px", height: len + "px", borderLeftWidth: "2px" }); Object.assign(nn.style, { left: "-12px", top: -len - 24 + "px" }); }
+        if (dir === "d") { Object.assign(ln.style, { left: "-1px", top: "0px", height: len + "px", borderLeftWidth: "2px" }); Object.assign(nn.style, { left: "-12px", top: len + "px" }); }
+        Object.assign(dt.style, { left: "-4px", top: "-4px" });
+        m.append(ln, dt, nn); an.appendChild(m);
+      };
+      const c1 = rds[0].querySelector(".rd-c"), c2 = rds[1].querySelector(".rd-c"), t1 = rds[0].querySelector(".rd-t");
+      add(1, pt(c1, 0, 0.5), "l", 66);
+      add(2, pt(c1, 0.5, 0.5), "u", 62);
+      add(3, pt(t1, 0.5, 1), "d", 40);
+      add(4, pt(c2, 0.5, 1), "d", 40);
+    }
+    const rows = [], px = (v) => v + "px", fmt = (v, r) => String(r ? Math.round(v) : Math.round(v * 10) / 10);
+    root.querySelectorAll("[data-rd-spec]").forEach((sp) => {
+      const box = sp.querySelector(".rd-spec-box"); box.querySelectorAll(".rb, .rl, .rg").forEach((e) => e.remove());
+      const rd = box.querySelector(".rd"), br = box.getBoundingClientRect(), r = rd.getBoundingClientRect();
+      const u = parseFloat(getComputedStyle(rd).getPropertyValue("--u")) || 1, cEl = rd.querySelector(".rd-c"), c = cEl.getBoundingClientRect(), t = rd.querySelector(".rd-t").getBoundingClientRect();
+      const L = r.left - br.left, T = r.top - br.top, W = r.width, H = r.height, on = rd.classList.contains("on"), sm = rd.classList.contains("sm");
+      const cw = c.width, cl = c.left - br.left, tl = t.left - br.left;
+      const R = (cls, css, html) => { const e = document.createElement("span"); e.className = cls; Object.assign(e.style, css); if (html) e.innerHTML = html; box.appendChild(e); };
+      R("rl", { left: px(L), top: px(T - 14), width: px(W), height: "1px" }); R("rl", { left: px(L), top: px(T - 17), width: "1px", height: "7px" }); R("rl", { left: px(L + W - 1), top: px(T - 17), width: "1px", height: "7px" });
+      R("rb", { left: px(L + W / 2 - 24), top: px(T - 34) }, `${Math.round(W / u)} (hug)`);
+      R("rl", { left: px(L + W + 18), top: px(T), width: "1px", height: px(H) }); R("rl", { left: px(L + W + 15), top: px(T), width: "7px", height: "1px" }); R("rl", { left: px(L + W + 15), top: px(T + H - 1), width: "7px", height: "1px" });
+      R("rb", { left: px(L + W + 28), top: px(T + H / 2 - 7) }, `${Math.round(H / u)} (hug)`);
+      R("rl", { left: px(cl), top: px(T + H + 14), width: px(cw), height: "1px" }); R("rl", { left: px(cl), top: px(T + H + 11), width: "1px", height: "7px" }); R("rl", { left: px(cl + cw - 1), top: px(T + H + 11), width: "1px", height: "7px" });
+      R("rb", { left: px(cl + cw / 2 - 8), top: px(T + H + 24) }, `${Math.round(cw / u)}`);
+      R("rg", { left: px(cl + cw), top: px(T), width: px(tl - cl - cw), height: px(H) });
+      R("rl p", { left: px((cl + cw + tl) / 2), top: px(T + H), width: "1px", height: "46px" });
+      R("rb p", { left: px((cl + cw + tl) / 2 - 20), top: px(T + H + 46) }, `gap ${Math.round((tl - cl - cw) / u)}`);
+      let mark, markTxt;
+      if (isCk) {
+        const p = cEl.querySelector(".ck-s path"), bb = p.getBBox(), vb = cEl.querySelector(".ck-s").viewBox.baseVal.width, sc = parseFloat(getComputedStyle(cEl.querySelector(".ck-s")).width) / vb / u;
+        const sw = parseFloat(getComputedStyle(p).strokeWidth) * sc;
+        markTxt = `${fmt(bb.width * sc, !sm)}×${fmt(bb.height * sc, !sm)} · ${Math.round(sw * 10) / 10}px`;
+        mark = on || sm ? `check ${markTxt}` : "border 1 · #BFBFBF";
+      } else {
+        const dotW = on ? parseFloat(getComputedStyle(cEl, "::after").width) / u : 0;
+        markTxt = on ? `${Math.round(dotW)}px` : "—"; mark = on ? `점 ${Math.round(dotW)}` : "border 1";
+      }
+      R("rl", { left: px(cl + cw / 2), top: px(T + (H - cw) / 2 - 56), width: "1px", height: px(56) });
+      R("rb", { left: px(cl + cw / 2 - 30), top: px(T + (H - cw) / 2 - 76) }, mark);
+      R("rb t", { left: px(tl), top: px(T + H + 24) }, "Medium 14 / 24");
+      rows.push([sp.querySelector(".rd-spec-t b").textContent, [`${Math.round(W / u)}px (hug)`, `${Math.round(H / u)}px (hug)`, `${Math.round(cw / u)}px`, markTxt, `${Math.round((tl - cl - cw) / u)}px`]]);
+    });
+    const tb = root.querySelector("[data-rd-table]");
+    if (tb && rows.length) specTable(tb, ["Width", "Height", isCk ? "체크 버튼" : "라디오 버튼", isCk ? "체크 표시" : "선택 점", "Gap"], rows);
+  });
+}
+
+/* ---------- Toggle: Anatomy 마커 · Spec 치수 (실제 렌더 값에서 읽음) ---------- */
+function renderToggle(page) {
+  if (!page) return;
+  page.querySelectorAll("[data-tg-root]").forEach((root) => {
+    if (root.offsetParent === null) return;
+    const mk = (cls, css, html) => { const e = document.createElement("span"); e.className = cls; Object.assign(e.style, css); if (html) e.innerHTML = html; return e; };
+    const an = root.querySelector("[data-tg-anatomy]");
+    an.querySelectorAll(".rdk").forEach((m) => m.remove());
+    const ar = an.getBoundingClientRect(), tgs = an.querySelectorAll(".tg");
+    if (ar.width > 400) {
+      const pt = (el, fx, fy) => { const r = el.getBoundingClientRect(); return [r.left - ar.left + r.width * fx, r.top - ar.top + r.height * fy]; };
+      const add = (n, [x, y], dir, len) => {
+        const m = mk("rdk", { left: x + "px", top: y + "px" });
+        const ln = mk("ln"), dt = mk("dt"), nn = mk("n", {}, n);
+        if (dir === "l") { Object.assign(ln.style, { left: -len + "px", top: "-1px", width: len + "px", borderTopWidth: "2px" }); Object.assign(nn.style, { left: -len - 24 + "px", top: "-12px" }); }
+        if (dir === "u") { Object.assign(ln.style, { left: "-1px", top: -len + "px", height: len + "px", borderLeftWidth: "2px" }); Object.assign(nn.style, { left: "-12px", top: -len - 24 + "px" }); }
+        if (dir === "d") { Object.assign(ln.style, { left: "-1px", top: "0px", height: len + "px", borderLeftWidth: "2px" }); Object.assign(nn.style, { left: "-12px", top: len + "px" }); }
+        Object.assign(dt.style, { left: "-4px", top: "-4px" });
+        m.append(ln, dt, nn); an.appendChild(m);
+      };
+      add(1, pt(tgs[0].querySelector(".tg-l"), 0, 0.5), "l", 66);
+      add(2, pt(tgs[0].querySelector(".tg-t"), 0.5, 1), "d", 44);
+      add(3, pt(tgs[0].querySelector(".tg-h"), 0.5, 0), "u", 60);
+      add(4, pt(tgs[1].querySelector(".tg-t"), 0.5, 1), "d", 44);
+    }
+    const px = (v) => v + "px", n1 = (v) => String(Math.round(v * 10) / 10), rows = [];
+    root.querySelectorAll("[data-tg-spec]").forEach((sp) => {
+      const box = sp.querySelector(".rd-spec-box"); box.querySelectorAll(".rb, .rl, .rg").forEach((e) => e.remove());
+      const tg = box.querySelector(".tg"), br = box.getBoundingClientRect(), r = tg.getBoundingClientRect();
+      const u = parseFloat(getComputedStyle(tg).getPropertyValue("--u")) || 1, T0 = tg.querySelector(".tg-t").getBoundingClientRect(), H0 = tg.querySelector(".tg-h").getBoundingClientRect(), lab = tg.querySelector(".tg-l");
+      const on = tg.classList.contains("on"), L = r.left - br.left, T = r.top - br.top, W = r.width, Hh = r.height;
+      const tl = T0.left - br.left, tw = T0.width, tt = T0.top - br.top, th = T0.height, hl = H0.left - br.left, hw = H0.width;
+      const R = (cls, css, html) => { const e = document.createElement("span"); e.className = cls; Object.assign(e.style, css); if (html) e.innerHTML = html; box.appendChild(e); };
+      const pad = (on ? (T0.right - H0.right) : (H0.left - T0.left)) / u, padT = (H0.top - T0.top) / u;
+      R("rl", { left: px(L), top: px(T - 14), width: px(W), height: "1px" }); R("rl", { left: px(L), top: px(T - 17), width: "1px", height: "7px" }); R("rl", { left: px(L + W - 1), top: px(T - 17), width: "1px", height: "7px" });
+      R("rb", { left: px(L + W / 2 - 24), top: px(T - 34) }, lab ? `${Math.round(W / u)} (hug)` : `${Math.round(W / u)}`);
+      R("rl", { left: px(L + W + 18), top: px(T), width: "1px", height: px(Hh) }); R("rl", { left: px(L + W + 15), top: px(T), width: "7px", height: "1px" }); R("rl", { left: px(L + W + 15), top: px(T + Hh - 1), width: "7px", height: "1px" });
+      R("rb", { left: px(L + W + 28), top: px(T + Hh / 2 - 7) }, `${Math.round(Hh / u)}`);
+      // 핸들 폭
+      R("rl", { left: px(hl), top: px(tt + th + 14), width: px(hw), height: "1px" }); R("rl", { left: px(hl), top: px(tt + th + 11), width: "1px", height: "7px" }); R("rl", { left: px(hl + hw - 1), top: px(tt + th + 11), width: "1px", height: "7px" });
+      R("rb", { left: px(hl + hw / 2 - 20), top: px(tt + th + 24) }, `핸들 ${Math.round(hw / u)}`);
+      if (!lab) {
+        // 안쪽 여백 (pt / pr or pl)
+        R("rg", { left: px(on ? tl + tw - pad * u : tl), top: px(tt + padT * u), width: px(pad * u), height: px(th - padT * 2 * u), background: "rgba(229,25,155,.16)", border: "0" });
+        R("rg", { left: px(on ? hl : tl + pad * u), top: px(tt), width: px(hw), height: px(padT * u), background: "rgba(229,25,155,.16)", border: "0" });
+        R("rl p", { left: px(on ? tl + tw - pad * u / 2 : tl + pad * u / 2), top: px(tt + th - padT * u), width: "1px", height: px(52 + padT * u) });
+        R("rb p", { left: px(on ? tl + tw - pad * u / 2 - 16 : tl + pad * u / 2 - 14), top: px(tt + th + 52 + padT * u) }, `${on ? "pr" : "pl"} ${Math.round(pad)}`);
+        R("rl p", { left: px(tl - 40), top: px(tt + padT * u / 2), width: px(40 + (on ? hl - tl : pad * u)), height: "1px" });
+        R("rb p", { left: px(tl - 40 - 34), top: px(tt + padT * u / 2 - 7) }, `pt ${Math.round(padT)}`);
+        R("rb", { left: px(tl - 78), top: px(tt - 22) }, "r 원형 (full)");
+        R("rl", { left: px(hl + 6), top: px(H0.bottom - br.top), width: "1px", height: px(60) });
+        R("rb", { left: px(hl - 4), top: px(H0.bottom - br.top + 60) }, "shadow y1 · blur1");
+
+      }
+      if (lab) {
+        const l = lab.getBoundingClientRect(), ll = l.left - br.left;
+        R("rg", { left: px(ll + l.width), top: px(T), width: px(tl - ll - l.width), height: px(Hh) });
+        R("rl p", { left: px((ll + l.width + tl) / 2), top: px(T + Hh), width: "1px", height: px(76) });
+        R("rb p", { left: px((ll + l.width + tl) / 2 - 20), top: px(T + Hh + 76) }, `gap ${Math.round((tl - ll - l.width) / u)}`);
+        R("rl", { left: px(ll), top: px(T + Hh + 14), width: px(l.width), height: "1px" }); R("rl", { left: px(ll), top: px(T + Hh + 11), width: "1px", height: "7px" }); R("rl", { left: px(ll + l.width - 1), top: px(T + Hh + 11), width: "1px", height: "7px" });
+        R("rb", { left: px(ll - 6), top: px(T + Hh + 24) }, `text ${Math.round(l.width / u)} (고정)`);
+        const ex = (Hh - l.height) / 2;
+        R("rg", { left: px(ll), top: px(T), width: px(l.width), height: px(ex), background: "rgba(15,165,165,.15)", border: "0" });
+        R("rg", { left: px(ll), top: px(T + Hh - ex), width: px(l.width), height: px(ex), background: "rgba(15,165,165,.15)", border: "0" });
+        R("rb t", { left: px(ll - 20), top: px(T - 56) }, "Regular 13 / 20");
+        R("rl", { left: px(ll + l.width / 2), top: px(T - 38), width: "1px", height: px(38 + Hh / 2 - 16) });
+      }
+      rows.push([sp.querySelector(".rd-spec-t b").textContent, [`${Math.round(W / u)}px${lab ? " (hug)" : ""}`, `${Math.round(Hh / u)}px`, `${Math.round(tw / u)}×${Math.round(th / u)}px`, `${Math.round(hw / u)}px · shadow y1 blur1`, `${n1(pad)}px`, lab ? `${Math.round((tl - lab.getBoundingClientRect().right + br.left) / u)}px` : "—"]]);
+    });
+    const tb = root.querySelector("[data-tg-table]");
+    if (tb && rows.length) specTable(tb, ["Width", "Height", "트랙", "핸들", "핸들 여백", "라벨 Gap"], rows);
+  });
+}
+
+window.addEventListener("resize", () => { const p = document.querySelector("[data-page]:not([hidden])"); renderGnb(p); renderFooter(p); renderMoFooter(p); renderRadio(p); renderToggle(p); });
 
 window.addEventListener("hashchange", route);
 
@@ -300,6 +445,11 @@ document.querySelectorAll("[data-subtoggle]").forEach((btn) =>
     if (location.hash.startsWith(`#/components/${plat}`)) {
       g.classList.toggle("open"); g.dataset.keep = g.classList.contains("open") ? "1" : "";
     } else location.hash = `#/components/${plat}`;
+  }));
+document.querySelectorAll("[data-subsubtoggle]").forEach((btn) =>
+  btn.addEventListener("click", () => {
+    const g = btn.parentElement;
+    g.classList.toggle("open"); g.dataset.keep = g.classList.contains("open") ? "1" : "";
   }));
 route();
 
