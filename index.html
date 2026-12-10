@@ -49,6 +49,13 @@
             <div class="sub-links">
               <a href="#/components/pc/gnb">GNB</a>
               <a href="#/components/pc/footer">Footer</a>
+              <div class="sub-sub" data-subsub="button">
+                <button class="subsub-toggle" data-subsubtoggle="button">Button <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6l4 4 4-4"/></svg></button>
+                <div class="subsub-links">
+                  <a href="#/components/pc/basic" data-match="basic,basic-outline">Basic</a>
+                  <a href="#/components/pc/action">Action</a>
+                </div>
+              </div>
             </div>
           </div>
           <div class="sub-group" data-sub="mo">
@@ -434,6 +441,127 @@
         </div>
         <div class="spec" data-spec="footer"></div>
         <p class="fit-note">※ 목업은 화면 너비에 맞춰 축소해서 보여줘요. 숫자는 실제(1180px 기준) 값이에요.</p>
+      </section>
+            <section class="section" id="components-pc-action" data-bt-root data-bt-kind="action">
+        <h2>Button · Action</h2>
+        <p class="desc">페이지와 팝업 하단에서 다음 단계, 완료, 취소처럼 흐름을 결정하는 행동에 사용하는 큰 버튼 컴포넌트입니다.</p>
+        <ul class="bullets"><li>primary는 주 행동, secondary는 보조 행동, danger는 취소·거절처럼 흐름을 멈추는 행동에 사용합니다.</li><li>lg(68)는 Page Action Button에, md(54)는 Popup Action Button에 사용합니다.</li></ul>
+
+        <h3 class="sub-h">Anatomy</h3>
+        <p class="sub-desc">Action 버튼을 구성하는 주요 영역과 역할을 설명합니다.</p>
+        <div class="gnb-stage">
+          <div class="bt-anat" data-bt-anatomy><span class="bt ap lg default x06"><i class="bt-l">Primary</i></span><span class="bt as lg default x06"><i class="bt-l">Secondary</i></span><span class="bt ad lg default x06"><i class="bt-l">Negative</i></span></div>
+          <ol class="legend"><li><b>1. primary</b><span>브랜드 색으로 채운 주 행동 버튼입니다.</span></li><li><b>2. 라벨</b><span>버튼 이름입니다. 두 크기 모두 Medium 18 / 28이며 가운데 정렬합니다.</span></li><li><b>3. secondary</b><span>흰 배경에 브랜드 색 1px 테두리의 보조 행동 버튼입니다.</span></li><li><b>4. danger</b><span>흰 배경에 회색 1px 테두리, 회색 라벨의 버튼입니다. 취소·거절처럼 흐름을 멈추는 행동에 사용합니다.</span></li></ol>
+        </div>
+
+        <h3 class="sub-h">Variants</h3>
+        <p class="sub-desc">스타일(3종)별로 크기(lg / md)와 상태(4종)를 조합한 24가지 구성입니다.</p>
+        <div class="gnb-stage">
+          <div class="state-head"><b>Primary</b><span>: style=primary</span></div>
+          <p class="state-note">다음, 완료, 신청처럼 흐름을 앞으로 진행하는 주 행동에 사용합니다.</p>
+          <div class="bt-row"><div class="bt-cell"><b>size=lg, state=default</b><small>기본</small><span class="bt ap lg default x1"><i class="bt-l">Primary</i></span></div><div class="bt-cell"><b>size=lg, state=hover</b><small>마우스 올림</small><span class="bt ap lg hover x1"><i class="bt-l">Primary</i></span></div><div class="bt-cell"><b>size=lg, state=pressed</b><small>누름</small><span class="bt ap lg pressed x1"><i class="bt-l">Primary</i></span></div><div class="bt-cell"><b>size=lg, state=disabled</b><small>비활성</small><span class="bt ap lg disabled x1"><i class="bt-l">Primary</i></span></div></div>
+          <div class="bt-row"><div class="bt-cell"><b>size=md, state=default</b><small>기본</small><span class="bt ap md default x1"><i class="bt-l">Primary</i></span></div><div class="bt-cell"><b>size=md, state=hover</b><small>마우스 올림</small><span class="bt ap md hover x1"><i class="bt-l">Primary</i></span></div><div class="bt-cell"><b>size=md, state=pressed</b><small>누름</small><span class="bt ap md pressed x1"><i class="bt-l">Primary</i></span></div><div class="bt-cell"><b>size=md, state=disabled</b><small>비활성</small><span class="bt ap md disabled x1"><i class="bt-l">Primary</i></span></div></div>
+<div class="state-head"><b>Secondary</b><span>: style=secondary</span></div>
+          <p class="state-note">이전, 다시 선택처럼 주 행동 옆의 보조 행동에 사용합니다.</p>
+          <div class="bt-row"><div class="bt-cell"><b>size=lg, state=default</b><small>기본</small><span class="bt as lg default x1"><i class="bt-l">Secondary</i></span></div><div class="bt-cell"><b>size=lg, state=hover</b><small>마우스 올림</small><span class="bt as lg hover x1"><i class="bt-l">Secondary</i></span></div><div class="bt-cell"><b>size=lg, state=pressed</b><small>누름</small><span class="bt as lg pressed x1"><i class="bt-l">Secondary</i></span></div><div class="bt-cell"><b>size=lg, state=disabled</b><small>비활성</small><span class="bt as lg disabled x1"><i class="bt-l">Secondary</i></span></div></div>
+          <div class="bt-row"><div class="bt-cell"><b>size=md, state=default</b><small>기본</small><span class="bt as md default x1"><i class="bt-l">Secondary</i></span></div><div class="bt-cell"><b>size=md, state=hover</b><small>마우스 올림</small><span class="bt as md hover x1"><i class="bt-l">Secondary</i></span></div><div class="bt-cell"><b>size=md, state=pressed</b><small>누름</small><span class="bt as md pressed x1"><i class="bt-l">Secondary</i></span></div><div class="bt-cell"><b>size=md, state=disabled</b><small>비활성</small><span class="bt as md disabled x1"><i class="bt-l">Secondary</i></span></div></div>
+<div class="state-head"><b>Danger</b><span>: style=danger</span></div>
+          <p class="state-note">취소, 거절처럼 흐름을 멈추는 행동에 사용합니다.</p>
+          <div class="bt-row"><div class="bt-cell"><b>size=lg, state=default</b><small>기본</small><span class="bt ad lg default x1"><i class="bt-l">Negative</i></span></div><div class="bt-cell"><b>size=lg, state=hover</b><small>마우스 올림</small><span class="bt ad lg hover x1"><i class="bt-l">Negative</i></span></div><div class="bt-cell"><b>size=lg, state=pressed</b><small>누름</small><span class="bt ad lg pressed x1"><i class="bt-l">Negative</i></span></div><div class="bt-cell"><b>size=lg, state=disabled</b><small>비활성</small><span class="bt ad lg disabled x1"><i class="bt-l">Negative</i></span></div></div>
+          <div class="bt-row"><div class="bt-cell"><b>size=md, state=default</b><small>기본</small><span class="bt ad md default x1"><i class="bt-l">Negative</i></span></div><div class="bt-cell"><b>size=md, state=hover</b><small>마우스 올림</small><span class="bt ad md hover x1"><i class="bt-l">Negative</i></span></div><div class="bt-cell"><b>size=md, state=pressed</b><small>누름</small><span class="bt ad md pressed x1"><i class="bt-l">Negative</i></span></div><div class="bt-cell"><b>size=md, state=disabled</b><small>비활성</small><span class="bt ad md disabled x1"><i class="bt-l">Negative</i></span></div></div>
+
+        </div>
+
+        <h3 class="sub-h">Spec</h3>
+        <p class="sub-desc">크기별 버튼 높이, 좌우 여백과 라벨을 정의합니다. 1.5배로 표시했으며 수치는 실제(1x) 값입니다. 너비는 쓰이는 영역(Page Action · Popup Action)의 규칙을 따릅니다.</p>
+        <div class="gnb-stage">
+          <div class="bt-specs"><div class="bt-spec" data-bt-spec data-wl="300 (예시 너비)" data-hl="68 (고정)" data-rt="r 8"><div class="rd-spec-t"><b>Large</b><span>: size=lg (1.5x)</span></div><div class="bt-spec-box"><span class="bt ap lg default x15"><i class="bt-l">Primary</i></span></div></div><div class="bt-spec" data-bt-spec data-wl="200 (예시 너비)" data-hl="54 (고정)" data-rt="r 8"><div class="rd-spec-t"><b>Medium</b><span>: size=md (1.5x)</span></div><div class="bt-spec-box"><span class="bt ap md default x15"><i class="bt-l">Primary</i></span></div></div></div>
+        </div>
+        <div class="spec" data-bt-table></div>
+        <div class="bt-ctable"><p class="bt-ct-t">상태별 색상</p><div class="spec-scroll"><table><thead><tr><th class="st">state</th><th>primary 배경 / 라벨</th><th>secondary 배경 / 테두리 / 라벨</th><th>danger 배경 / 테두리 / 라벨</th></tr></thead><tbody><tr><th class="st">default</th><td><i class="sw" style="background:#4130DF"></i>#4130DF / <i class="sw" style="background:#FFFFFF"></i>#FFFFFF</td><td><i class="sw" style="background:#FFFFFF"></i>#FFFFFF / <i class="sw" style="background:#4130DF"></i>#4130DF / <i class="sw" style="background:#4130DF"></i>#4130DF</td><td><i class="sw" style="background:#FFFFFF"></i>#FFFFFF / <i class="sw" style="background:#909090"></i>#909090 / <i class="sw" style="background:#666666"></i>#666666</td></tr><tr><th class="st">hover</th><td><i class="sw" style="background:#2E229C"></i>#2E229C / <i class="sw" style="background:#FFFFFF"></i>#FFFFFF</td><td><i class="sw" style="background:#EFEEFF"></i>#EFEEFF / <i class="sw" style="background:#4130DF"></i>#4130DF / <i class="sw" style="background:#4130DF"></i>#4130DF</td><td><i class="sw" style="background:#F5F5F7"></i>#F5F5F7 / <i class="sw" style="background:#909090"></i>#909090 / <i class="sw" style="background:#666666"></i>#666666</td></tr><tr><th class="st">pressed</th><td><i class="sw" style="background:#2E229C"></i>#2E229C / <i class="sw" style="background:#FFFFFF"></i>#FFFFFF</td><td><i class="sw" style="background:#EFEEFF"></i>#EFEEFF / <i class="sw" style="background:#4130DF"></i>#4130DF / <i class="sw" style="background:#4130DF"></i>#4130DF</td><td><i class="sw" style="background:#F5F5F7"></i>#F5F5F7 / <i class="sw" style="background:#909090"></i>#909090 / <i class="sw" style="background:#666666"></i>#666666</td></tr><tr><th class="st">disabled</th><td><i class="sw" style="background:#E1E1E1"></i>#E1E1E1 / <i class="sw" style="background:#FFFFFF"></i>#FFFFFF</td><td><i class="sw" style="background:#E1E1E1"></i>#E1E1E1 / <i class="sw" style="background:#FFFFFF"></i>#FFFFFF (테두리 없음)</td><td><i class="sw" style="background:#E1E1E1"></i>#E1E1E1 / <i class="sw" style="background:#FFFFFF"></i>#FFFFFF (테두리 없음)</td></tr></tbody></table></div></div>
+      </section>
+
+      <section class="section" id="components-pc-basic" data-bt-root data-bt-kind="fill">
+        <h2>Basic</h2>
+        <div class="tabs ic-tabs"><a href="#/components/pc/basic" class="on">Fill</a><a href="#/components/pc/basic-outline">Outline</a></div>
+        <p class="desc">배경이 채워진 기본 버튼으로, 화면 안에서 사용자가 실행할 행동을 명확하게 보여주는 컴포넌트입니다.</p>
+        <ul class="bullets"><li>primary는 가장 중요한 행동에, tertiary는 보조 행동이나 목록 안의 작은 행동에 사용합니다.</li><li>높이(h60 / h48 / h32)와 상태(default / hover / pressed / disabled)를 조합해 사용합니다.</li></ul>
+
+        <h3 class="sub-h">Anatomy</h3>
+        <p class="sub-desc">Basic Fill 버튼을 구성하는 주요 영역과 역할을 설명합니다.</p>
+        <div class="gnb-stage">
+          <div class="bt-anat" data-bt-anatomy><span class="bt fp h60 default x09" style="width:calc(210*var(--u))"><i class="bt-l">버튼명</i></span><span class="bt ft h60 default x09" style="width:calc(210*var(--u))"><i class="bt-l">버튼명</i></span><span class="bt ft h32 default x09"><i class="bt-l">버튼명</i></span></div>
+          <ol class="legend"><li><b>1. 배경 (primary)</b><span>브랜드 색으로 채운 배경입니다. 가장 중요한 행동에 사용합니다.</span></li><li><b>2. 라벨</b><span>버튼 이름입니다. h60 · h48은 Medium 16, h32는 Medium 13입니다.</span></li><li><b>3. 배경 (tertiary)</b><span>연한 보라 배경에 브랜드 색 라벨입니다. 보조 행동에 사용합니다.</span></li><li><b>4. 작은 버튼 (h32)</b><span>목록 행 안의 작은 행동에 사용하는 h32 버튼입니다. radius 4입니다.</span></li></ol>
+        </div>
+
+        <h3 class="sub-h">Variants</h3>
+        <p class="sub-desc">스타일·높이별로 4가지 상태를 정리했습니다. primary는 h60만 있습니다.</p>
+        <div class="gnb-stage">
+          <div class="state-head"><b>Primary · h60</b><span>: style=primary, size=h60</span></div>
+          <p class="state-note">가장 중요한 행동 하나에만 사용합니다. 너비는 영역을 채우며(fill), radius 8입니다.</p>
+          <div class="bt-row"><div class="bt-cell"><b>state=default</b><small>기본</small><span class="bt fp h60 default x1"><i class="bt-l">버튼명</i></span></div><div class="bt-cell"><b>state=hover</b><small>마우스 올림</small><span class="bt fp h60 hover x1"><i class="bt-l">버튼명</i></span></div><div class="bt-cell"><b>state=pressed</b><small>누름</small><span class="bt fp h60 pressed x1"><i class="bt-l">버튼명</i></span></div><div class="bt-cell"><b>state=disabled</b><small>비활성</small><span class="bt fp h60 disabled x1"><i class="bt-l">버튼명</i></span></div></div>
+<div class="state-head"><b>Tertiary · h60</b><span>: style=tertiary, size=h60</span></div>
+          <p class="state-note">primary 옆의 보조 행동이나 단독 보조 행동에 사용합니다.</p>
+          <div class="bt-row"><div class="bt-cell"><b>state=default</b><small>기본</small><span class="bt ft h60 default x1"><i class="bt-l">버튼명</i></span></div><div class="bt-cell"><b>state=hover</b><small>마우스 올림</small><span class="bt ft h60 hover x1"><i class="bt-l">버튼명</i></span></div><div class="bt-cell"><b>state=pressed</b><small>누름</small><span class="bt ft h60 pressed x1"><i class="bt-l">버튼명</i></span></div><div class="bt-cell"><b>state=disabled</b><small>비활성</small><span class="bt ft h60 disabled x1"><i class="bt-l">버튼명</i></span></div></div>
+<div class="state-head"><b>Tertiary · h48</b><span>: style=tertiary, size=h48</span></div>
+          <p class="state-note">카드나 영역 안의 보조 행동에 사용합니다. 라벨 길이에 맞춰 늘어납니다(hug).</p>
+          <div class="bt-row"><div class="bt-cell"><b>state=default</b><small>기본</small><span class="bt ft h48 default x1"><i class="bt-l">버튼명</i></span></div><div class="bt-cell"><b>state=hover</b><small>마우스 올림</small><span class="bt ft h48 hover x1"><i class="bt-l">버튼명</i></span></div><div class="bt-cell"><b>state=pressed</b><small>누름</small><span class="bt ft h48 pressed x1"><i class="bt-l">버튼명</i></span></div><div class="bt-cell"><b>state=disabled</b><small>비활성</small><span class="bt ft h48 disabled x1"><i class="bt-l">버튼명</i></span></div></div>
+<div class="state-head"><b>Tertiary · h32</b><span>: style=tertiary, size=h32</span></div>
+          <p class="state-note">목록 행 안의 작은 행동에 사용합니다. radius 4.</p>
+          <div class="bt-row"><div class="bt-cell"><b>state=default</b><small>기본</small><span class="bt ft h32 default x1"><i class="bt-l">버튼명</i></span></div><div class="bt-cell"><b>state=hover</b><small>마우스 올림</small><span class="bt ft h32 hover x1"><i class="bt-l">버튼명</i></span></div><div class="bt-cell"><b>state=pressed</b><small>누름</small><span class="bt ft h32 pressed x1"><i class="bt-l">버튼명</i></span></div><div class="bt-cell"><b>state=disabled</b><small>비활성</small><span class="bt ft h32 disabled x1"><i class="bt-l">버튼명</i></span></div></div>
+
+        </div>
+
+        <h3 class="sub-h">Spec</h3>
+        <p class="sub-desc">높이별 버튼 크기, 좌우 여백과 라벨을 정의합니다. 작은 요소를 확인하기 위해 1.5배로 표시했으며, 수치는 실제(1x) 값입니다. 상태별 색상은 아래 표를 따릅니다.</p>
+        <div class="gnb-stage">
+          <div class="bt-specs"><div class="bt-spec" data-bt-spec data-wl="300 (fill)" data-hl="60" data-rt="r 8"><div class="rd-spec-t"><b>h60</b><span>: style=primary, size=h60 (1.5x)</span></div><div class="bt-spec-box"><span class="bt fp h60 default x15"><i class="bt-l">버튼명</i></span></div></div><div class="bt-spec" data-bt-spec data-wl="hug" data-hl="48" data-rt="r 8"><div class="rd-spec-t"><b>h48</b><span>: style=tertiary, size=h48 (1.5x)</span></div><div class="bt-spec-box"><span class="bt ft h48 default x15"><i class="bt-l">버튼명</i></span></div></div><div class="bt-spec" data-bt-spec data-wl="hug" data-hl="32" data-rt="r 4"><div class="rd-spec-t"><b>h32</b><span>: style=tertiary, size=h32 (1.5x)</span></div><div class="bt-spec-box"><span class="bt ft h32 default x15"><i class="bt-l">버튼명</i></span></div></div></div>
+        </div>
+        <div class="spec" data-bt-table></div>
+        <div class="bt-ctable"><p class="bt-ct-t">상태별 색상</p><div class="spec-scroll"><table><thead><tr><th class="st">state</th><th>primary 배경</th><th>primary 라벨</th><th>tertiary 배경</th><th>tertiary 라벨</th></tr></thead><tbody><tr><th class="st">default</th><td><i class="sw" style="background:#4130DF"></i>#4130DF</td><td><i class="sw" style="background:#FFFFFF"></i>#FFFFFF</td><td><i class="sw" style="background:#EFEEFF"></i>#EFEEFF</td><td><i class="sw" style="background:#4130DF"></i>#4130DF</td></tr><tr><th class="st">hover</th><td><i class="sw" style="background:#2E229C"></i>#2E229C</td><td><i class="sw" style="background:#FFFFFF"></i>#FFFFFF</td><td><i class="sw" style="background:#D9D6F9"></i>#D9D6F9</td><td><i class="sw" style="background:#4130DF"></i>#4130DF</td></tr><tr><th class="st">pressed</th><td><i class="sw" style="background:#2E229C"></i>#2E229C</td><td><i class="sw" style="background:#FFFFFF"></i>#FFFFFF</td><td><i class="sw" style="background:#D9D6F9"></i>#D9D6F9</td><td><i class="sw" style="background:#4130DF"></i>#4130DF</td></tr><tr><th class="st">disabled</th><td><i class="sw" style="background:#E1E1E1"></i>#E1E1E1</td><td><i class="sw" style="background:#FFFFFF"></i>#FFFFFF</td><td><i class="sw" style="background:#E1E1E1"></i>#E1E1E1</td><td><i class="sw" style="background:#FFFFFF"></i>#FFFFFF</td></tr></tbody></table></div></div>
+      </section>
+
+      <section class="section" id="components-pc-basic-outline" data-bt-root data-bt-kind="outline">
+        <h2>Basic</h2>
+        <div class="tabs ic-tabs"><a href="#/components/pc/basic">Fill</a><a href="#/components/pc/basic-outline" class="on">Outline</a></div>
+        <p class="desc">테두리만 있는 기본 버튼으로, 주 행동보다 약하게 보조 행동이나 부정 행동을 보여주는 컴포넌트입니다.</p>
+        <ul class="bullets"><li>secondary는 브랜드 색 테두리로 보조 행동에, negative는 회색 테두리로 취소·삭제 같은 행동에 사용합니다.</li><li>높이(h60 / h48 / h32)와 상태(default / hover / pressed / disabled)를 조합해 사용합니다.</li></ul>
+
+        <h3 class="sub-h">Anatomy</h3>
+        <p class="sub-desc">Basic Outline 버튼을 구성하는 주요 영역과 역할을 설명합니다.</p>
+        <div class="gnb-stage">
+          <div class="bt-anat" data-bt-anatomy><span class="bt os h60 default x09" style="width:calc(210*var(--u))"><i class="bt-l">버튼명</i></span><span class="bt os h48 default x09"><i class="bt-l">버튼명</i></span><span class="bt ng h48 default x09"><i class="bt-l">버튼명</i></span></div>
+          <ol class="legend"><li><b>1. 테두리 (secondary)</b><span>브랜드 색 1px 테두리에 흰 배경입니다. 보조 행동에 사용합니다.</span></li><li><b>2. 라벨</b><span>버튼 이름입니다. h60 · h48은 Medium 16, h32는 Regular 13입니다.</span></li><li><b>3. h48 버튼</b><span>카드나 영역 안의 보조 행동에 사용하며 라벨 길이에 맞춰 늘어납니다(hug).</span></li><li><b>4. 테두리 (negative)</b><span>회색 1px 테두리와 회색 라벨입니다. 취소·삭제처럼 약하게 보여야 할 행동에 사용합니다.</span></li></ol>
+        </div>
+
+        <h3 class="sub-h">Variants</h3>
+        <p class="sub-desc">스타일·높이별로 4가지 상태를 정리했습니다. negative는 h48, h32만 있습니다.</p>
+        <div class="gnb-stage">
+          <div class="state-head"><b>Secondary · h60</b><span>: style=secondary, size=h60</span></div>
+          <p class="state-note">주 버튼 옆의 보조 행동에 사용합니다. 너비는 영역을 채웁니다(fill).</p>
+          <div class="bt-row"><div class="bt-cell"><b>state=default</b><small>기본</small><span class="bt os h60 default x1"><i class="bt-l">버튼명</i></span></div><div class="bt-cell"><b>state=hover</b><small>마우스 올림</small><span class="bt os h60 hover x1"><i class="bt-l">버튼명</i></span></div><div class="bt-cell"><b>state=pressed</b><small>누름</small><span class="bt os h60 pressed x1"><i class="bt-l">버튼명</i></span></div><div class="bt-cell"><b>state=disabled</b><small>비활성</small><span class="bt os h60 disabled x1"><i class="bt-l">버튼명</i></span></div></div>
+<div class="state-head"><b>Secondary · h48</b><span>: style=secondary, size=h48</span></div>
+          <p class="state-note">카드나 영역 안의 보조 행동에 사용합니다(hug).</p>
+          <div class="bt-row"><div class="bt-cell"><b>state=default</b><small>기본</small><span class="bt os h48 default x1"><i class="bt-l">버튼명</i></span></div><div class="bt-cell"><b>state=hover</b><small>마우스 올림</small><span class="bt os h48 hover x1"><i class="bt-l">버튼명</i></span></div><div class="bt-cell"><b>state=pressed</b><small>누름</small><span class="bt os h48 pressed x1"><i class="bt-l">버튼명</i></span></div><div class="bt-cell"><b>state=disabled</b><small>비활성</small><span class="bt os h48 disabled x1"><i class="bt-l">버튼명</i></span></div></div>
+<div class="state-head"><b>Secondary · h32</b><span>: style=secondary, size=h32</span></div>
+          <p class="state-note">목록 행 안의 작은 보조 행동에 사용합니다. radius 4.</p>
+          <div class="bt-row"><div class="bt-cell"><b>state=default</b><small>기본</small><span class="bt os h32 default x1"><i class="bt-l">버튼명</i></span></div><div class="bt-cell"><b>state=hover</b><small>마우스 올림</small><span class="bt os h32 hover x1"><i class="bt-l">버튼명</i></span></div><div class="bt-cell"><b>state=pressed</b><small>누름</small><span class="bt os h32 pressed x1"><i class="bt-l">버튼명</i></span></div><div class="bt-cell"><b>state=disabled</b><small>비활성</small><span class="bt os h32 disabled x1"><i class="bt-l">버튼명</i></span></div></div>
+<div class="state-head"><b>Negative · h48</b><span>: style=negative, size=h48</span></div>
+          <p class="state-note">취소·삭제처럼 약하게 보여야 할 행동에 사용합니다.</p>
+          <div class="bt-row"><div class="bt-cell"><b>state=default</b><small>기본</small><span class="bt ng h48 default x1"><i class="bt-l">버튼명</i></span></div><div class="bt-cell"><b>state=hover</b><small>마우스 올림</small><span class="bt ng h48 hover x1"><i class="bt-l">버튼명</i></span></div><div class="bt-cell"><b>state=pressed</b><small>누름</small><span class="bt ng h48 pressed x1"><i class="bt-l">버튼명</i></span></div><div class="bt-cell"><b>state=disabled</b><small>비활성</small><span class="bt ng h48 disabled x1"><i class="bt-l">버튼명</i></span></div></div>
+<div class="state-head"><b>Negative · h32</b><span>: style=negative, size=h32</span></div>
+          <p class="state-note">목록 행 안의 작은 부정 행동에 사용합니다.</p>
+          <div class="bt-row"><div class="bt-cell"><b>state=default</b><small>기본</small><span class="bt ng h32 default x1"><i class="bt-l">버튼명</i></span></div><div class="bt-cell"><b>state=hover</b><small>마우스 올림</small><span class="bt ng h32 hover x1"><i class="bt-l">버튼명</i></span></div><div class="bt-cell"><b>state=pressed</b><small>누름</small><span class="bt ng h32 pressed x1"><i class="bt-l">버튼명</i></span></div><div class="bt-cell"><b>state=disabled</b><small>비활성</small><span class="bt ng h32 disabled x1"><i class="bt-l">버튼명</i></span></div></div>
+
+        </div>
+
+        <h3 class="sub-h">Spec</h3>
+        <p class="sub-desc">높이별 버튼 크기, 좌우 여백, 테두리와 라벨을 정의합니다. 작은 요소를 확인하기 위해 1.5배로 표시했으며, 수치는 실제(1x) 값입니다. 상태별 색상은 아래 표를 따릅니다.</p>
+        <div class="gnb-stage">
+          <div class="bt-specs"><div class="bt-spec" data-bt-spec data-wl="300 (fill)" data-hl="60" data-rt="r 8 · border 1"><div class="rd-spec-t"><b>h60</b><span>: style=secondary, size=h60 (1.5x)</span></div><div class="bt-spec-box"><span class="bt os h60 default x15"><i class="bt-l">버튼명</i></span></div></div><div class="bt-spec" data-bt-spec data-wl="hug" data-hl="48" data-rt="r 8 · border 1"><div class="rd-spec-t"><b>h48</b><span>: style=secondary, size=h48 (1.5x)</span></div><div class="bt-spec-box"><span class="bt os h48 default x15"><i class="bt-l">버튼명</i></span></div></div><div class="bt-spec" data-bt-spec data-wl="hug" data-hl="32" data-rt="r 4 · border 1"><div class="rd-spec-t"><b>h32</b><span>: style=secondary, size=h32 (1.5x)</span></div><div class="bt-spec-box"><span class="bt os h32 default x15"><i class="bt-l">버튼명</i></span></div></div></div>
+        </div>
+        <div class="spec" data-bt-table></div>
+        <div class="bt-ctable"><p class="bt-ct-t">상태별 색상 (h48 기준)</p><div class="spec-scroll"><table><thead><tr><th class="st">state</th><th>secondary 배경</th><th>secondary 테두리</th><th>secondary 라벨</th><th>negative 배경</th><th>negative 테두리</th><th>negative 라벨</th></tr></thead><tbody><tr><th class="st">default</th><td><i class="sw" style="background:#FFFFFF"></i>#FFFFFF</td><td><i class="sw" style="background:#4130DF"></i>#4130DF</td><td><i class="sw" style="background:#4130DF"></i>#4130DF</td><td><i class="sw" style="background:#FFFFFF"></i>#FFFFFF</td><td><i class="sw" style="background:#909090"></i>#909090</td><td><i class="sw" style="background:#666666"></i>#666666</td></tr><tr><th class="st">hover</th><td><i class="sw" style="background:#EFEEFF"></i>#EFEEFF</td><td><i class="sw" style="background:#4130DF"></i>#4130DF</td><td><i class="sw" style="background:#4130DF"></i>#4130DF</td><td><i class="sw" style="background:#EFEFEF"></i>#EFEFEF</td><td><i class="sw" style="background:#909090"></i>#909090</td><td><i class="sw" style="background:#666666"></i>#666666</td></tr><tr><th class="st">pressed</th><td><i class="sw" style="background:#EFEEFF"></i>#EFEEFF</td><td><i class="sw" style="background:#4130DF"></i>#4130DF</td><td><i class="sw" style="background:#4130DF"></i>#4130DF</td><td><i class="sw" style="background:#EFEFEF"></i>#EFEFEF</td><td><i class="sw" style="background:#909090"></i>#909090</td><td><i class="sw" style="background:#666666"></i>#666666</td></tr><tr><th class="st">disabled</th><td><i class="sw" style="background:#E1E1E1"></i>#E1E1E1</td><td>없음</td><td><i class="sw" style="background:#FFFFFF"></i>#FFFFFF</td><td><i class="sw" style="background:#E1E1E1"></i>#E1E1E1</td><td><i class="sw" style="background:#909090"></i>#909090</td><td><i class="sw" style="background:#FFFFFF"></i>#FFFFFF</td></tr></tbody></table></div></div>
       </section>
       <div class="footer"><span>© Your Company</span><a href="#/components">Components</a></div>
     </main>

@@ -53,7 +53,7 @@ function renderSpecs(page) {
    #/overview  #/brand/logo  #/foundations/spacing
    #/components  #/components/pc  #/components/pc/button  #/components/mo/input */
 function route() {
-  const m = location.hash.match(/^#\/(\w+)(?:\/(\w+))?(?:\/(\w+))?/) || [];
+  const m = location.hash.match(/^#\/(\w+)(?:\/([\w-]+))?(?:\/([\w-]+))?/) || [];
   const top = m[1] || "overview";
   let key = top, plat = null, section = m[2];
   if (top === "components" && (m[2] === "pc" || m[2] === "mo")) {
@@ -102,6 +102,7 @@ function route() {
   renderMoFooter(shown);
   renderRadio(shown);
   renderToggle(shown);
+  renderButtons(shown);
   const id = plat ? `components-${plat}-${section}` : `${top}-${section}`;
   const target = section && document.getElementById(id);
   if (pre) window.scrollTo(0, 0); else if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
@@ -425,7 +426,71 @@ function renderToggle(page) {
   });
 }
 
-window.addEventListener("resize", () => { const p = document.querySelector("[data-page]:not([hidden])"); renderGnb(p); renderFooter(p); renderMoFooter(p); renderRadio(p); renderToggle(p); });
+/* ---------- Button: Anatomy 마커 · Spec 치수 (실제 렌더 값에서 읽음) ---------- */
+function renderButtons(page) {
+  if (!page) return;
+  page.querySelectorAll("[data-bt-root]").forEach((root) => {
+    if (root.offsetParent === null) return;
+    const mk = (cls, css, html) => { const e = document.createElement("span"); e.className = cls; Object.assign(e.style, css); if (html) e.innerHTML = html; return e; };
+    const an = root.querySelector("[data-bt-anatomy]");
+    an.querySelectorAll(".rdk").forEach((m) => m.remove());
+    const ar = an.getBoundingClientRect(), b = an.querySelectorAll(".bt");
+    if (ar.width > 500) {
+      const pt = (el, fx, fy) => { const r = el.getBoundingClientRect(); return [r.left - ar.left + r.width * fx, r.top - ar.top + r.height * fy]; };
+      const add = (n, [x, y], dir, len) => {
+        const m = mk("rdk", { left: x + "px", top: y + "px" });
+        const ln = mk("ln"), dt = mk("dt"), nn = mk("n", {}, n);
+        if (dir === "l") { Object.assign(ln.style, { left: -len + "px", top: "-1px", width: len + "px", borderTopWidth: "2px" }); Object.assign(nn.style, { left: -len - 24 + "px", top: "-12px" }); }
+        if (dir === "r") { Object.assign(ln.style, { left: "0px", top: "-1px", width: len + "px", borderTopWidth: "2px" }); Object.assign(nn.style, { left: len + "px", top: "-12px" }); }
+        if (dir === "u") { Object.assign(ln.style, { left: "-1px", top: -len + "px", height: len + "px", borderLeftWidth: "2px" }); Object.assign(nn.style, { left: "-12px", top: -len - 24 + "px" }); }
+        if (dir === "d") { Object.assign(ln.style, { left: "-1px", top: "0px", height: len + "px", borderLeftWidth: "2px" }); Object.assign(nn.style, { left: "-12px", top: len + "px" }); }
+        Object.assign(dt.style, { left: "-4px", top: "-4px" });
+        m.append(ln, dt, nn); an.appendChild(m);
+      };
+      add(1, pt(b[0], 0.08, 0.5), "l", 80);
+      add(2, pt(b[0].querySelector(".bt-l"), 0.5, 0), "u", 56);
+      add(3, pt(b[1], 0.5, 1), "d", 52);
+      add(4, pt(b[2], 0.92, 0.5), "r", 80);
+    }
+    const px = (v) => v + "px", rows = [];
+    root.querySelectorAll("[data-bt-spec]").forEach((sp) => {
+      const box = sp.querySelector(".bt-spec-box"); box.querySelectorAll(".rb, .rl, .rg").forEach((e) => e.remove());
+      const bt = box.querySelector(".bt"), lab = bt.querySelector(".bt-l"), br = box.getBoundingClientRect(), r = bt.getBoundingClientRect(), lr = lab.getBoundingClientRect();
+      const cs = getComputedStyle(bt), u = parseFloat(cs.getPropertyValue("--u")) || 1;
+      const L = r.left - br.left, T = r.top - br.top, W = r.width, H = r.height, pl = parseFloat(cs.paddingLeft), lh = parseFloat(getComputedStyle(lab).lineHeight);
+      const R = (cls, css, html) => { const e = document.createElement("span"); e.className = cls; Object.assign(e.style, css); if (html) e.innerHTML = html; box.appendChild(e); };
+      const wl = sp.dataset.wl, hl = sp.dataset.hl, ex = (H - lh) / 2;
+      const fw = cs.fontWeight >= 500 ? "Medium" : "Regular", typo = `${fw} ${Math.round(parseFloat(cs.fontSize) / u)} / ${Math.round(lh / u)}`;
+      // 너비 · 높이
+      R("rl", { left: px(L), top: px(T - 16), width: px(W), height: "1px" }); R("rl", { left: px(L), top: px(T - 19), width: "1px", height: "7px" }); R("rl", { left: px(L + W - 1), top: px(T - 19), width: "1px", height: "7px" });
+      R("rb", { left: px(L + W / 2 - 40), top: px(T - 38) }, `${Math.round(W / u)} (${wl.replace(/^\d+ ?\(?|\)$/g, "") || "hug"})`.replace("(예시 너비", "(예시 너비"));
+      R("rl", { left: px(L + W + 18), top: px(T), width: "1px", height: px(H) }); R("rl", { left: px(L + W + 15), top: px(T), width: "7px", height: "1px" }); R("rl", { left: px(L + W + 15), top: px(T + H - 1), width: "7px", height: "1px" });
+      R("rb", { left: px(L + W + 28), top: px(T + H / 2 - 7) }, hl && hl.includes("(") ? hl : `${Math.round(H / u)}`);
+      // 좌우 여백
+      const pw = pl, o = parseFloat(cs.borderLeftWidth) || 0;
+      R("rg", { left: px(L), top: px(T), width: px(pw), height: px(H), background: "rgba(229,25,155,.16)" });
+      R("rg", { left: px(L + W - pw), top: px(T), width: px(pw), height: px(H), background: "rgba(229,25,155,.16)" });
+      R("rl p", { left: px(L + pw / 2), top: px(T + H), width: "1px", height: px(34) });
+      R("rb p", { left: px(L + pw / 2 - 26), top: px(T + H + 34) }, `pl/pr ${Math.round(pl / u)}`);
+      // 라벨 영역 (auto: 세로 가운데)
+      R("rg", { left: px(lr.left - br.left), top: px(T + o), width: px(lr.width), height: px(ex - o), background: "rgba(15,165,165,.18)" });
+      R("rg", { left: px(lr.left - br.left), top: px(T + H - ex), width: px(lr.width), height: px(ex - o), background: "rgba(15,165,165,.18)" });
+      R("rl t", { left: px(L + W - pw), top: px(T + ex / 2), width: px(40 + pw), height: "1px" });
+      R("rb t", { left: px(L + W + 42), top: px(T + ex / 2 - 22) }, "auto (가운데 정렬)");
+      R("rl t", { left: px(lr.left - br.left + lr.width / 2), top: px(T + H / 2), width: "1px", height: px(H / 2 + 62) });
+      R("rb t", { left: px(lr.left - br.left + lr.width / 2 - 40), top: px(T + H + 62) }, typo);
+      // 반경
+      R("rb", { left: px(L - 46), top: px(T - 6) }, sp.dataset.rt);
+      const mmax = (n) => n;
+      const cWidth = Math.round(W / u), cH = Math.round(H / u);
+      rows.push([sp.querySelector(".rd-spec-t b").textContent, [`${cWidth}px (${wl.includes("fill") ? "fill" : wl.includes("hug") ? "hug" : "예시"})`, `${cH}px`, `${Math.round(pl / u)}px`, `${Math.round(parseFloat(cs.borderTopLeftRadius) / u)}px${o ? " · border 1" : ""}`, typo]]);
+    });
+    const tb = root.querySelector("[data-bt-table]");
+    if (tb && rows.length) specTable(tb, ["Width", "Height", "pl / pr", "Radius", "Label"], rows);
+  });
+}
+
+window.addEventListener("resize", () => { const p = document.querySelector("[data-page]:not([hidden])"); renderGnb(p); renderFooter(p); renderMoFooter(p); renderRadio(p); renderToggle(p); renderButtons(p); });
 
 window.addEventListener("hashchange", route);
 
